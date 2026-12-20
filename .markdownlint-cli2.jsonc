@@ -1,0 +1,16 @@
+{
+  // Markdown rules for the skill, prompts and docs.
+  "config": {
+    "default": true,
+    // Long lines are fine in prose; editors wrap them.
+    "MD013": false,
+    // Prompts and examples quote the same heading text in several places.
+    "MD024": { "siblings_only": true },
+    // The skill files start with YAML frontmatter, not a heading.
+    "MD041": false,
+    // Compact table delimiter rows (|---|) are fine.
+    "MD060": false
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["node_modules/**", "evals/out/**"]
+}

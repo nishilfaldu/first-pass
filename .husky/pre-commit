@@ -1,0 +1,23 @@
+#!/usr/bin/env sh
+# Block env files and private keys, even when force-added.
+blocked=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)\.env[^/]*$|\.pem$|\.key$|(^|/)id_(rsa|ed25519|ecdsa)$' | grep -vE '(^|/)\.env\.example$' || true)
+if [ -n "$blocked" ]; then
+  echo "pre-commit: refusing to commit sensitive files:" >&2
+  # shellcheck disable=SC2001 # prefix every line, not one variable
+  echo "$blocked" | sed 's/^/  /' >&2
+  echo "Unstage them with: git restore --staged <file>" >&2
+  exit 1
+fi
+
+# Lint only staged files.
+staged_md=$(git diff --cached --name-only --diff-filter=ACMR -- '*.md' || true)
+if [ -n "$staged_md" ]; then
+  # shellcheck disable=SC2086 # word splitting is intended: one path per word
+  pnpm exec markdownlint-cli2 $staged_md
+fi
+staged_sh=$(git diff --cached --name-only --diff-filter=ACMR -- '*.sh' || true)
+if [ -n "$staged_sh" ]; then
+  # shellcheck disable=SC2086
+  pnpm exec shellcheck $staged_sh
+fi
+pnpm exec biome check --write --staged --no-errors-on-unmatched && git update-index --again

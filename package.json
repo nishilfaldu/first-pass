@@ -1,0 +1,28 @@
+{
+  "name": "first-pass",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An agent skill that gets coding agents to a shippable first-pass UI.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "pnpm lint && pnpm check:skill && pnpm check:evals",
+    "lint": "pnpm lint:md && pnpm lint:sh && pnpm lint:js",
+    "lint:md": "markdownlint-cli2",
+    "lint:sh": "shellcheck install.sh skills/first-pass/scripts/*.sh evals/*.sh .husky/pre-commit .husky/pre-push .husky/commit-msg",
+    "lint:js": "biome check",
+    "check:skill": "node scripts/check-skill.mjs",
+    "check:evals": "node scripts/check-evals.mjs",
+    "format": "biome format --write",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.2",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7",
+    "markdownlint-cli2": "^0.25.0",
+    "shellcheck": "^4.1.0"
+  },
+  "packageManager": "pnpm@12.15.0"
+}
