@@ -114,11 +114,17 @@ hooks_present() {
 }
 
 find_frontend_design() {
+  # Active copies only: trash, staging folders and marketplace listings don't load.
   local root
-  for root in "$HOME/.claude/skills" "$HOME/.claude/plugins" "$AGENTS_SKILLS"; do
+  for root in "$HOME/.claude/skills" "$AGENTS_SKILLS" "$HOME/.claude/plugins/synced"; do
     [ -d "$root" ] || continue
-    find "$root" -maxdepth 6 -type d -name frontend-design 2>/dev/null
+    find "$root" -maxdepth 4 \( -name .trash -o -name .staging \) -prune -o \
+      -type d -name 'frontend-design*' -print 2>/dev/null
   done
+  local installed="$HOME/.claude/plugins/installed_plugins.json"
+  if [ -f "$installed" ] && grep -q '"frontend-design@' "$installed"; then
+    echo "the frontend-design plugin (in $installed)"
+  fi
 }
 
 # --- Plan ------------------------------------------------------------------
