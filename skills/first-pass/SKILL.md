@@ -29,6 +29,7 @@ license: MIT
 | [reference/setup.md](reference/setup.md) | `setup` mode. |
 | [prompts/](prompts/) | The brief templates: discovery, detail view, first principles, ambition and when to stop. Use their wording as written. |
 | [scripts/taste-scan.mjs](scripts/taste-scan.mjs) | Deterministic checks for the taste patterns that can be found in source text. |
+| [scripts/scan.sh](scripts/scan.sh) | Runs the deterministic part of check: finds the dependencies, runs taste-scan and Impeccable's detector, and takes desktop and phone screenshots. |
 | [scripts/setup.sh](scripts/setup.sh) | Installs, checks and removes the dependencies. |
 
 ## Modes

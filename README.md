@@ -22,7 +22,7 @@ On top of those, [`taste.md`](skills/first-pass/taste.md) lists eight failures t
 7. Built for the field, at reference-level richness.
 8. Layout hygiene.
 
-[`taste-scan.mjs`](skills/first-pass/scripts/taste-scan.mjs) finds the text-level cases without a model: timings, method names, "synthetic data" notices, ID codes, repeated headings, eyebrow labels, synonyms, and tinted pills.
+[`taste-scan.mjs`](skills/first-pass/scripts/taste-scan.mjs) finds the text-level cases without a model: timings, method names, "synthetic data" notices, ID codes, repeated headings, eyebrow labels, synonyms, and tinted pills. Check mode runs it through [`scan.sh`](skills/first-pass/scripts/scan.sh), together with Impeccable's detector and a desktop and a phone screenshot, so these steps run the same way every time.
 
 ## Modes
 

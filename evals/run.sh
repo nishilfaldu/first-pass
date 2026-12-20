@@ -38,7 +38,7 @@ for name in "${fixtures[@]}"; do
   cp "$src/brief.md" "$work/.first-pass/brief.md"
   prompt="/first-pass check index.html
 
-This is a headless eval run. You can't ask questions, so make reasonable assumptions and note them. The brief is in .first-pass/brief.md. The screen is the static file index.html. Write the full report as your final answer."
+Run every step of the check, including the scan, the screenshots, Impeccable and ui-copy-skill. Where you would ask a question, make a reasonable assumption and note it. The brief is in .first-pass/brief.md. The screen is the static file index.html. Write the full report as your final answer."
   echo "Running $name in $work"
   (
     cd "$work" &&

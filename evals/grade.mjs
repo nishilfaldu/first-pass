@@ -4,7 +4,8 @@
 //
 // A finding counts as caught when one line of the report quotes it and also
 // uses one of its expected words, such as "cut" or "internal". A keep string
-// counts as wrongly cut when a string-table row quotes it with the verdict Cut.
+// counts as wrongly cut when a string-table row quotes it, in quotes, with the
+// verdict Cut. Matching the quoted string keeps a screen-name column from counting.
 // This is a rough first grade. Read the reports before recording results.
 import fs from "node:fs";
 import path from "node:path";
@@ -51,8 +52,9 @@ for (const name of fixtures) {
     .filter((k) =>
       lines.some(
         (line) =>
-          line.includes(k.string.toLowerCase()) &&
-          /\|\s*\**cut\**\s*\|/.test(line),
+          [`"${k.string}"`, `“${k.string}”`, `\`${k.string}\``].some((q) =>
+            line.includes(q.toLowerCase()),
+          ) && /\|\s*\**cut\**\s*\|/.test(line),
       ),
     )
     .map((k) => k.string);

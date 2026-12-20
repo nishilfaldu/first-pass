@@ -18,14 +18,11 @@ Check only the screens that changed, unless the caller names others. Use `git st
 
 ## Steps
 
-Run every step. If one can't run, say which and why under **Not checked**.
+Run every step, in order, in every kind of run: interactive, headless, `claude -p`, or another agent. A run with no way to ask questions still runs every step. Where there is no **Skill** tool, reading the dependency's `SKILL.md` or reference file and following it counts as calling it. A step is skipped only when its command fails. Then record the command and its error in the **Steps run** table and go on.
 
-1. **Look at it.** Capture each screen at desktop and phone sizes with `<impeccable-dir>/scripts/impeccable shot <page or url>`. Walk the real states: empty, loading, error, long content and success. If a state can't be reached, list it under **Not checked**.
-2. **Deterministic scans.**
-   - `node <skill-dir>/scripts/taste-scan.mjs <files or folder>` for the taste patterns.
-   - `<impeccable-dir>/scripts/impeccable detect --json <files or url>` for the visual floor.
-   - Treat each hit as a candidate. Confirm it on the rendered screen before you report it.
-3. **Impeccable critique.** Run `/impeccable critique <target>` (`$impeccable` in Codex, or read `<impeccable-dir>/reference/critique.md`). In a headless or read-only run it degrades to a single context. That is expected.
+1. **Run the scan.** Run `bash <skill-dir>/scripts/scan.sh <page files, folder or URL>`. Pass the running app's URL when there is one, and the source files too. It prints where Impeccable and ui-copy-skill are installed, the taste-scan and Impeccable detector findings, and the paths of a desktop and a phone screenshot of each page. If it reports a dependency as missing, start the report with `DEGRADED: <dependency> missing`.
+2. **Look at it.** Open every screenshot the scan wrote, with your image or file-reading tool. Walk the real states: empty, loading, error, long content and success. Capture more with `<impeccable-dir>/scripts/impeccable shot <url>` when a state needs a URL or a click to reach. If a state can't be reached, list it under **Not checked**. Treat each scan hit as a candidate, and confirm it on the screenshot before you report it.
+3. **Impeccable critique.** Run `/impeccable critique <target>` (`$impeccable` in Codex). With no **Skill** tool, read `<impeccable-dir>/reference/critique.md` and follow it. It may fall back to a single context in a read-only run. That is fine. Running it in one context still counts.
 4. **Impeccable clarify, as a review.** Read `<impeccable-dir>/reference/clarify.md` and run its "Audit the language" list over every string. Don't apply its rewrites.
 5. **ui-copy-skill, review only.** Run `/ui-copy` (`$ui-copy` in Codex, or read its `SKILL.md`) and say: "Review only. Treat every string as preserved copy. Follow your workflow to step 2 and stop: report every violation with its proposed correction and apply nothing." Include its placeholder detector sweep and its count ("N tells in M strings").
 6. **String inventory.** List every visible string on every screen in scope, including button labels, placeholders, alt text, empty states and the page title. For each, ask:
@@ -45,7 +42,23 @@ Merge duplicate findings from different steps into one row, and name every sourc
 ```markdown
 # Check: <screens>
 
-Method: <fresh context or not> · <screenshots at which sizes> · <steps that ran>
+Method: <fresh context or not> · <screenshots at which sizes>
+
+## Steps run
+
+| Step | Result |
+|---|---|
+| 1 Scan | ran: N taste-scan, M detector findings, 2 screenshots |
+| 2 Look | ran: opened 1440x900 and 390x844 |
+| 3 Impeccable critique | ran |
+| 4 Impeccable clarify | ran |
+| 5 ui-copy review | ran: N tells in M strings |
+| 6 String inventory | ran: N strings |
+| 7 Taste pass | ran |
+| 8 From scratch | ran |
+| 9 Restart triggers | ran: none hit |
+
+<A step that failed: "failed: `<command>`: <error>". Never "skipped".>
 
 ## Verdict
 
