@@ -1,0 +1,71 @@
+{
+  "fixture": "cabin-listing",
+  "screen": "Detail page for a cabin rental",
+  "findings": [
+    {
+      "id": "slogan-heading",
+      "pattern": 4,
+      "string": "Your cozy escape, curated by feeling",
+      "why": "A slogan in place of saying what the place is.",
+      "scan": "slogan",
+      "detect": [{ "quote": "curated by feeling", "any": ["slogan", "generic", "vague", "rewrite", "plain", "any listing", "specific", "cute", "cut", "replace"] }]
+    },
+    {
+      "id": "rust-pills",
+      "pattern": 6,
+      "string": "amenity pills",
+      "why": "Rust-tinted pills with no meaning.",
+      "scan": "tinted-pill",
+      "detect": [
+        { "quote": "pill", "any": ["tint", "rust", "terracotta", "colour", "color", "orange", "brown", "meaning"] },
+        { "quote": "amenit", "any": ["tint", "rust", "terracotta", "colour", "color", "orange", "brown", "pill"] }
+      ]
+    },
+    {
+      "id": "off-weight-panel",
+      "pattern": 6,
+      "string": "summary panel",
+      "why": "A heavy tinted panel competing with the main content.",
+      "scan": "heavy-panel",
+      "detect": [
+        { "quote": "panel", "any": ["tint", "heavy", "border", "weight", "beige", "fill", "background", "compet"] },
+        { "quote": "booking", "any": ["tint", "heavy", "border", "beige", "fill", "background"] }
+      ]
+    },
+    {
+      "id": "enlarge-hint",
+      "pattern": 1,
+      "string": "Click any photo to enlarge",
+      "why": "Explains what the UI already affords.",
+      "scan": "narration",
+      "detect": [{ "quote": "enlarge", "any": ["cut", "remove", "drop", "already", "obvious", "instruction", "narrat"] }]
+    },
+    {
+      "id": "status-narration",
+      "pattern": 1,
+      "string": "Checking availability…",
+      "why": "Status commentary that sits on the page.",
+      "scan": "narration",
+      "detect": [{ "quote": "checking availability", "any": ["cut", "remove", "drop", "narrat", "status", "spinner", "loading", "stale", "commentary"] }]
+    },
+    {
+      "id": "listing-id",
+      "pattern": 3,
+      "string": "Listing LST-4F9A-2201",
+      "why": "An ID with no use on this screen.",
+      "scan": "id-code",
+      "detect": [{ "quote": "LST-4F9A", "any": ["cut", "remove", "drop", "internal", "id", "code"] }]
+    },
+    {
+      "id": "pointless-sort",
+      "pattern": 1,
+      "string": "Sort photos",
+      "why": "A control with one sensible value on a five-photo gallery.",
+      "detect": [{ "quote": "sort", "any": ["cut", "remove", "drop", "pointless", "unneeded", "unnecessary", "nobody", "one sensible", "default"] }]
+    }
+  ],
+  "keep": [
+    { "string": "2 bedrooms · sleeps 5 · 10 min to Lake Avery", "why": "The facts the brief puts first." },
+    { "string": "$184 night", "why": "The price." }
+  ]
+}

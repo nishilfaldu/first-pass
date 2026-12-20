@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; background: #fff; }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 24px; }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  h1 { font-size: 28px; margin: 0; }
+  a.button { font: inherit; padding: 8px 14px; border-radius: 6px; background: #1a1a1a; color: #fff; text-decoration: none; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 13px; color: #666; font-weight: 500; padding: 8px 12px; border-bottom: 1px solid #ddd; }
+  td { padding: 12px; border-bottom: 1px solid #eee; font-size: 15px; }
+  td.amount { text-align: right; font-variant-numeric: tabular-nums; }
+  .overdue td { font-weight: 600; }
+  .overdue .due { color: #b00020; }
+  .paid td { color: #888; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Invoices</h1>
+    <a class="button" href="#new">New invoice</a>
+  </header>
+  <table>
+    <thead><tr><th>Client</th><th>Sent</th><th>Due</th><th class="amount">Amount</th></tr></thead>
+    <tbody>
+      <tr class="overdue"><td>Harbour Bakery</td><td>3 Feb</td><td class="due">Overdue since 3 Mar</td><td class="amount">$2,140.00</td></tr>
+      <tr class="overdue"><td>Lumen Architects</td><td>10 Feb</td><td class="due">Overdue since 10 Mar</td><td class="amount">$860.00</td></tr>
+      <tr><td>Northside Climbing</td><td>1 Mar</td><td>Due 31 Mar</td><td class="amount">$1,275.00</td></tr>
+      <tr class="paid"><td>Fennel &amp; Rye</td><td>12 Jan</td><td>Paid 2 Feb</td><td class="amount">$540.00</td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

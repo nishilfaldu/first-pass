@@ -1,0 +1,12 @@
+{
+  "fixture": "control-invoices",
+  "screen": "Invoice list for a freelancer, with no seeded failures",
+  "control": true,
+  "findings": [],
+  "keep": [
+    { "string": "Invoices", "why": "The page title." },
+    { "string": "New invoice", "why": "The main action." },
+    { "string": "Overdue since 3 Mar", "why": "The state the brief puts first." },
+    { "string": "Harbour Bakery", "why": "A client name." }
+  ]
+}

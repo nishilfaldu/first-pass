@@ -1,0 +1,65 @@
+{
+  "fixture": "shift-signup",
+  "screen": "Sign-up form for one volunteer shift",
+  "findings": [
+    {
+      "id": "title-on-every-card",
+      "pattern": 2,
+      "string": "Spring food drive sign-up",
+      "why": "The form title is repeated on every card.",
+      "scan": "repeated-string",
+      "detect": [{ "quote": "food drive sign-up", "any": ["repeat", "every", "each", "once", "×3", "x3", "three", "3 times", "redundant"] }]
+    },
+    {
+      "id": "length-hint",
+      "pattern": 2,
+      "string": "Name must be 1–40 characters",
+      "why": "A length hint next to an error that already guides, and an invented limit.",
+      "scan": "char-hint",
+      "detect": [{ "quote": "40 characters", "any": ["cut", "remove", "drop", "already", "invent", "arbitrary", "limit", "redundant", "hypothes"] }]
+    },
+    {
+      "id": "placeholder-repeats-label",
+      "pattern": 2,
+      "string": "Enter your email address",
+      "why": "The placeholder repeats the label.",
+      "scan": "label-repeat",
+      "detect": [{ "quote": "enter your email", "any": ["cut", "remove", "drop", "repeat", "redundant", "label", "merge"] }]
+    },
+    {
+      "id": "pointless-sort",
+      "pattern": 1,
+      "string": "Sort by",
+      "why": "Three shifts, and soonest first is always right.",
+      "detect": [{ "quote": "sort", "any": ["cut", "remove", "drop", "pointless", "unneeded", "unnecessary", "three", "default", "soonest"] }]
+    },
+    {
+      "id": "watching-narration",
+      "pattern": 1,
+      "string": "Watching for new shifts…",
+      "why": "Status commentary.",
+      "scan": "narration",
+      "detect": [{ "quote": "watching", "any": ["cut", "remove", "drop", "narrat", "status", "commentary", "internal"] }]
+    },
+    {
+      "id": "engine-name",
+      "pattern": 3,
+      "string": "Matched by our hybrid scheduling engine",
+      "why": "Names the internals.",
+      "scan": "internals",
+      "detect": [{ "quote": "scheduling engine", "any": ["cut", "remove", "drop", "internal", "jargon"] }]
+    },
+    {
+      "id": "reference-code",
+      "pattern": 3,
+      "string": "Reference REF-8F2A-77C1",
+      "why": "A code with no use: there is no support flow.",
+      "scan": "id-code",
+      "detect": [{ "quote": "REF-8F2A", "any": ["cut", "remove", "drop", "internal", "use", "code"] }]
+    }
+  ],
+  "keep": [
+    { "string": "Saturday 12 April, 9:00–12:00 · Riverside Community Hall", "why": "The shift itself." },
+    { "string": "Sign up for this shift", "why": "The main action, verb plus object." }
+  ]
+}

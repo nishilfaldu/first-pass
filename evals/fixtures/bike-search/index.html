@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a used bike</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; background: #fff; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #666; margin: 0 0 8px; }
+  h1 { font-size: 32px; margin: 0 0 4px; }
+  .subtitle { color: #555; margin: 0 0 24px; }
+  .search { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .search input { font: inherit; padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; }
+  .meta { display: flex; justify-content: space-between; color: #555; font-size: 14px; margin-bottom: 12px; }
+  .results { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .card { border: 1px solid #e5e5e5; border-radius: 8px; overflow: hidden; }
+  .photo { aspect-ratio: 4 / 3; background: linear-gradient(135deg, #d9d9d9, #f2f2f2); }
+  .card-body { padding: 12px; }
+  .card h2 { font-size: 16px; margin: 0 0 4px; }
+  .price { font-weight: 600; }
+  .facts { color: #555; font-size: 14px; margin: 4px 0 0; }
+  .note { color: #777; font-size: 13px; margin: 6px 0 0; }
+  .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #111; color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Marketplace</p>
+  <h1>Find a used bike</h1>
+  <p class="subtitle">Search used bikes for sale near you</p>
+
+  <div class="search">
+    <label for="q">Search bikes</label>
+    <input id="q" type="search" placeholder="Search bikes…">
+  </div>
+
+  <div class="meta">
+    <span>87 of 577 matches</span>
+    <span>Processed in 101ms · semantic search</span>
+  </div>
+
+  <ul class="results">
+    <li class="card">
+      <div class="photo" role="img" aria-label="Grey aluminium road bike leaning on a brick wall"></div>
+      <div class="card-body">
+        <span class="badge">Top pick ✦</span>
+        <h2>Ridgeback Velocity road bike</h2>
+        <p><span class="price">$520</span> · Size 56 cm · 3.2 mi away</p>
+        <p class="facts">Shimano Tiagra, new tyres in March</p>
+      </div>
+    </li>
+    <li class="card">
+      <div class="photo" role="img" aria-label="Dark green hybrid bike with a rear rack"></div>
+      <div class="card-body">
+        <h2>Marin Fairfax hybrid bike</h2>
+        <p><span class="price">$410</span> · Size 54 cm · 5.8 mi away</p>
+        <p class="facts">Hybrid bike, rack and mudguards included</p>
+      </div>
+    </li>
+    <li class="card">
+      <div class="photo" role="img" aria-label="White carbon road bike on a stand"></div>
+      <div class="card-body">
+        <h2>Giant Contend AR 2</h2>
+        <p><span class="price">$690</span> · Size 55 cm · 9.6 mi away</p>
+        <p class="note">Partial match ($400–$650, 54–56 cm, ≤10 mi)</p>
+      </div>
+    </li>
+    <li class="card">
+      <div class="photo" role="img" aria-label="Blue steel touring bike with leather saddle"></div>
+      <div class="card-body">
+        <h2>Surly Cross-Check</h2>
+        <p><span class="price">$595</span> · Size 56 cm · 1.4 mi away</p>
+        <p class="facts">Steel frame, 2019, serviced last month</p>
+      </div>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

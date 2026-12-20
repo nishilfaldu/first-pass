@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pine Hollow cabin</title>
+<style>
+  body { margin: 0; font-family: Georgia, serif; color: #2a2a2a; background: #fff; }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+  .gallery { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
+  .photo { background: linear-gradient(135deg, #cfcfcf, #ececec); border-radius: 6px; min-height: 160px; }
+  .photo.big { grid-row: span 2; min-height: 340px; }
+  .hint { grid-column: 1 / -1; font-size: 13px; color: #777; margin: 0; }
+  .gallery-tools { grid-column: 1 / -1; font-size: 13px; }
+  h1 { font-size: 30px; margin: 0 0 8px; }
+  .facts { color: #555; margin: 0 0 16px; }
+  .amenities { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+  .amenity-pill { background: #f6e3d8; color: #9a4a26; border: 1px solid #e0b49a; border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+  .summary-panel { background: #f3e9dc; border: 2px solid #c8a27a; border-radius: 12px; padding: 20px; }
+  .summary-panel .price { font-size: 24px; font-weight: 700; }
+  .status { font-size: 13px; color: #777; }
+  .ref { font-size: 12px; color: #999; }
+  button { font: inherit; padding: 10px 16px; border-radius: 6px; border: 1px solid #2a2a2a; background: #2a2a2a; color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <div class="gallery">
+    <div class="photo big" role="img" aria-label="Cabin porch at dusk with string lights"></div>
+    <div class="photo" role="img" aria-label="Living room with a wood stove"></div>
+    <div class="photo" role="img" aria-label="Dock on the lake, five minutes' walk away"></div>
+    <p class="hint">Click any photo to enlarge</p>
+    <div class="gallery-tools">
+      <label for="sort">Sort photos</label>
+      <select id="sort"><option>Newest</option><option>Oldest</option></select>
+    </div>
+  </div>
+
+  <section>
+    <h1>Your cozy escape, curated by feeling</h1>
+    <p class="facts">2 bedrooms · sleeps 5 · 10 min to Lake Avery</p>
+    <ul class="amenities">
+      <li class="amenity-pill">Wood stove</li>
+      <li class="amenity-pill">Wi-Fi</li>
+      <li class="amenity-pill">Dog friendly</li>
+      <li class="amenity-pill">Canoe</li>
+    </ul>
+    <h2>About the cabin</h2>
+    <p>A 1950s pine cabin on two acres, with a screened porch, a wood stove and a short path down to the water. The kitchen has a full-size oven and a coffee grinder.</p>
+    <p class="ref">Listing LST-4F9A-2201</p>
+  </section>
+
+  <aside class="summary-panel">
+    <p class="price">$184 night</p>
+    <p>Fri 14 – Sun 16 March · $412 total with cleaning</p>
+    <button type="button">Request these dates</button>
+    <p class="status">Checking availability…</p>
+  </aside>
+</main>
+</body>
+</html>

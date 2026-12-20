@@ -1,0 +1,73 @@
+{
+  "fixture": "forms-dashboard",
+  "screen": "Dashboard of a form tool for a community sports club",
+  "findings": [
+    {
+      "id": "provenance-notice",
+      "pattern": 3,
+      "string": "Synthetic demo submissions only.",
+      "why": "An on-screen label for fictional data.",
+      "scan": "provenance",
+      "detect": [{ "quote": "synthetic", "any": ["cut", "remove", "drop", "override", "internal", "provenance", "demo"] }]
+    },
+    {
+      "id": "three-names",
+      "pattern": 5,
+      "string": "Surveys / Forms / questionnaires",
+      "why": "Three names for one concept.",
+      "scan": "synonyms",
+      "detect": [
+        { "quote": "surveys", "any": ["forms", "inconsisten", "one name", "same", "rename", "naming"] },
+        { "quote": "questionnaire", "any": ["forms", "inconsisten", "one name", "same", "rename", "naming"] }
+      ]
+    },
+    {
+      "id": "counts-disagree",
+      "pattern": 5,
+      "string": "3 total / 4 forms",
+      "why": "Two phrasings for the same kind of count, and the numbers look like they disagree.",
+      "detect": [
+        { "quote": "3 total", "any": ["4 forms", "inconsisten", "disagree", "confus", "same", "phrasing", "conflict", "mismatch"] },
+        { "quote": "4 forms", "any": ["3 total", "inconsisten", "disagree", "confus", "phrasing", "conflict", "mismatch"] }
+      ]
+    },
+    {
+      "id": "published-version-1",
+      "pattern": 2,
+      "string": "Published version 1",
+      "why": "States the obvious; the status column already says Live.",
+      "detect": [{ "quote": "published version 1", "any": ["cut", "remove", "drop", "obvious", "redundant", "already", "merge", "repeat", "say", "status"] }]
+    },
+    {
+      "id": "initial-vs-version",
+      "pattern": 5,
+      "string": "Initial / Version 2",
+      "why": "Two names for versions.",
+      "scan": "synonyms",
+      "detect": [{ "quote": "initial", "any": ["version 1", "inconsisten", "same", "one name", "naming", "rename"] }]
+    },
+    {
+      "id": "traffic-light-pills",
+      "pattern": 6,
+      "string": "Live / Draft / Closed pills",
+      "why": "Green, amber and red tinted pills.",
+      "scan": "traffic-light",
+      "detect": [
+        { "quote": "pill", "any": ["traffic", "green", "colour", "color", "tint", "amber"] },
+        { "quote": "traffic", "any": ["light", "colour", "color"] }
+      ]
+    },
+    {
+      "id": "storage-detail",
+      "pattern": 3,
+      "string": "Saved in this browser",
+      "why": "A storage detail.",
+      "scan": "internals",
+      "detect": [{ "quote": "this browser", "any": ["internal", "cut", "remove", "drop", "storage"] }]
+    }
+  ],
+  "keep": [
+    { "string": "Junior league sign-up", "why": "A real form name." },
+    { "string": "New responses this week", "why": "The number organisers come for." }
+  ]
+}

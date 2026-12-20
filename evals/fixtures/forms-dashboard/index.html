@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forms</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; background: #fafafa; display: grid; grid-template-columns: 200px 1fr; min-height: 100vh; }
+  nav { border-right: 1px solid #e5e5e5; padding: 24px 16px; background: #fff; }
+  nav a { display: block; padding: 6px 8px; color: #1a1a1a; text-decoration: none; border-radius: 4px; }
+  nav a[aria-current] { background: #eee; font-weight: 600; }
+  main { padding: 32px; }
+  .notice { font-size: 13px; color: #555; border: 1px solid #ddd; border-radius: 6px; padding: 8px 12px; margin-bottom: 20px; }
+  h1 { margin: 0 0 20px; font-size: 28px; }
+  .stats { display: flex; gap: 16px; margin-bottom: 24px; }
+  .stat { background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 12px 16px; min-width: 140px; }
+  .stat strong { display: block; font-size: 22px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eee; font-size: 14px; }
+  .status-pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; }
+  .status-live { background: #e7f6ec; color: #1e7a3c; border: 1px solid #9fd8b2; }
+  .status-draft { background: #fff4dc; color: #8a5a00; border: 1px solid #f1cf86; }
+  .status-closed { background: #fde8e8; color: #a32020; border: 1px solid #f0a8a8; }
+  .history { margin-top: 24px; font-size: 14px; color: #444; }
+  .saved { font-size: 12px; color: #777; margin-top: 24px; }
+  .empty { color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <a href="#" aria-current="page">Surveys</a>
+  <a href="#">Responses</a>
+  <a href="#">Settings</a>
+</nav>
+<main>
+  <p class="notice">Synthetic demo submissions only.</p>
+  <h1>Forms</h1>
+
+  <div class="stats">
+    <div class="stat"><strong>3 total</strong>Live right now</div>
+    <div class="stat"><strong>4 forms</strong>All time</div>
+    <div class="stat"><strong>37</strong>New responses this week</div>
+  </div>
+
+  <table>
+    <thead><tr><th>Name</th><th>Status</th><th>Responses</th><th>Last change</th></tr></thead>
+    <tbody>
+      <tr><td>Junior league sign-up</td><td><span class="status-pill status-live">Live</span></td><td>24</td><td>Published version 1</td></tr>
+      <tr><td>Coach availability, spring</td><td><span class="status-pill status-live">Live</span></td><td>9</td><td>Edited 2 days ago</td></tr>
+      <tr><td>Kit order</td><td><span class="status-pill status-draft">Draft</span></td><td>0</td><td>Edited yesterday</td></tr>
+      <tr><td>End-of-season feedback</td><td><span class="status-pill status-closed">Closed</span></td><td>4</td><td>Closed 3 weeks ago</td></tr>
+    </tbody>
+  </table>
+
+  <section class="history" aria-label="History for Junior league sign-up">
+    <h2>History</h2>
+    <p>Initial · 2 March</p>
+    <p>Version 2 · 9 March</p>
+  </section>
+
+  <p class="empty">No questionnaires yet in Archive.</p>
+  <p class="saved">Saved in this browser</p>
+</main>
+</body>
+</html>

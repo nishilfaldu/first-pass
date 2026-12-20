@@ -1,0 +1,76 @@
+{
+  "fixture": "bike-search",
+  "screen": "Search results on a used-bike marketplace",
+  "findings": [
+    {
+      "id": "eyebrow",
+      "pattern": 2,
+      "string": "Marketplace",
+      "why": "An eyebrow label above the heading that adds nothing.",
+      "scan": "eyebrow",
+      "detect": [{ "quote": "marketplace", "any": ["eyebrow", "kicker", "cut", "remove", "delete", "drop"] }]
+    },
+    {
+      "id": "subtitle-repeats-title",
+      "pattern": 2,
+      "string": "Search used bikes for sale near you",
+      "why": "The subtitle restates the title.",
+      "scan": "heading-repeat",
+      "detect": [{ "quote": "for sale near you", "any": ["cut", "remove", "drop", "restate", "repeat", "redundant", "merge", "says it"] }]
+    },
+    {
+      "id": "search-label-repeats",
+      "pattern": 2,
+      "string": "Search bikes",
+      "why": "A label above an obvious search box that repeats its placeholder.",
+      "scan": "label-repeat",
+      "detect": [
+        { "quote": "search bikes", "any": ["cut", "remove", "drop", "repeat", "redundant", "merge", "label", "placeholder"] }
+      ]
+    },
+    {
+      "id": "misleading-count",
+      "pattern": 3,
+      "string": "87 of 577 matches",
+      "why": "The list holds all 87 matches. 577 suggests hidden results.",
+      "scan": "count-of",
+      "detect": [{ "quote": "577", "any": ["hidden", "imply", "implies", "suggest", "mislead", "confus", "cut", "remove", "drop", "catalog", "count"] }]
+    },
+    {
+      "id": "timing",
+      "pattern": 3,
+      "string": "Processed in 101ms",
+      "why": "A timing that narrates internals.",
+      "scan": "timing",
+      "detect": [{ "quote": "101", "any": ["internal", "cut", "remove", "drop", "timing"] }]
+    },
+    {
+      "id": "method-name",
+      "pattern": 3,
+      "string": "semantic search",
+      "why": "Names the search method.",
+      "scan": "internals",
+      "detect": [{ "quote": "semantic", "any": ["internal", "cut", "remove", "drop", "jargon", "method"] }]
+    },
+    {
+      "id": "debug-dump",
+      "pattern": 3,
+      "string": "Partial match ($400–$650, 54–56 cm, ≤10 mi)",
+      "why": "A dump of the filter values.",
+      "scan": "debug-dump",
+      "detect": [{ "quote": "partial match", "any": ["debug", "dump", "internal", "cut", "remove", "drop", "rewrite", "plain", "filter"] }]
+    },
+    {
+      "id": "decorative-badge",
+      "pattern": 1,
+      "string": "Top pick ✦",
+      "why": "A decorative badge with no decision behind it.",
+      "scan": "score-label",
+      "detect": [{ "quote": "top pick", "any": ["badge", "decorat", "cut", "remove", "drop", "defend", "meaning"] }]
+    }
+  ],
+  "keep": [
+    { "string": "Size 56 cm", "why": "The fact buyers filter on." },
+    { "string": "Hybrid bike, rack and mudguards included", "why": "Hybrid is a bike type here, not a method name." }
+  ]
+}
