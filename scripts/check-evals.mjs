@@ -1,6 +1,7 @@
 // Checks the eval fixtures. CI can't run a model, so this checks the
 // structure of every fixture and runs the deterministic part: taste-scan must
-// catch every finding marked with a `scan` rule, and nothing on the control.
+// catch every finding marked with a `scan` rule, and nothing on a control. The
+// snippets in evals/scan-cases.json show where a rule must fire and must not.
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -21,7 +22,18 @@ const STRUCTURAL = new Set([
   "traffic-light",
   "tinted-pill",
   "heavy-panel",
+  "sparkle-icon",
+  "mixed-dates",
 ]);
+// These rules need snippets in both directions, in HTML and component files.
+const NEED_CASES = [
+  "default-badge",
+  "arrow-label",
+  "raw-enum",
+  "sparkle-icon",
+  "mixed-dates",
+  "row-link",
+];
 
 const fixtures = fs
   .readdirSync(fixturesDir)
@@ -107,10 +119,41 @@ for (const name of fixtures) {
     );
 }
 
+const cases = JSON.parse(
+  fs.readFileSync(path.join(root, "evals", "scan-cases.json"), "utf8"),
+);
+for (const rule of NEED_CASES)
+  for (const list of ["hits", "misses"])
+    for (const [language, exts] of [
+      ["HTML", ["html"]],
+      ["JSX", ["jsx", "tsx"]],
+    ])
+      if (!cases[rule]?.[list]?.some((c) => exts.includes(c.ext)))
+        fail(`scan-cases.json: "${rule}" needs ${language} in its ${list}`);
+let snippets = 0;
+for (const [rule, { hits, misses }] of Object.entries(cases)) {
+  if (!RULE_IDS.includes(rule))
+    fail(`scan-cases.json: unknown taste-scan rule "${rule}"`);
+  for (const [list, want] of [
+    [hits, true],
+    [misses, false],
+  ])
+    for (const { ext, source } of list) {
+      snippets += 1;
+      const fired = scanSource(source, `case.${ext}`).some(
+        (h) => h.rule === rule,
+      );
+      if (fired !== want)
+        fail(
+          `scan-cases.json: "${rule}" ${want ? "missed" : "fired on"} ${ext}: ${source}`,
+        );
+    }
+}
+
 if (errors.length) {
   console.error(errors.map((e) => `check-evals: ${e}`).join("\n"));
   process.exit(1);
 }
 console.log(
-  `check-evals: ${scanned} fixtures are well formed and taste-scan catches every marked finding.`,
+  `check-evals: ${scanned} fixtures are well formed, and taste-scan catches every marked finding and passes ${snippets} snippets.`,
 );

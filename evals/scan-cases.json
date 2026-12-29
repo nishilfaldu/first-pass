@@ -1,0 +1,500 @@
+{
+  "default-badge": {
+    "hits": [
+      {
+        "ext": "html",
+        "source": "<span class=\"badge\">On time</span><span class=\"badge\">On time</span><span class=\"badge\">On time</span>"
+      },
+      {
+        "ext": "html",
+        "source": "<span class=\"status-pill\" title=\"Status\"><b>On time</b></span><span class=\"status-pill\" title=\"Status\"><b>On time</b></span><span class=\"status-pill\" title=\"Status\"><b>On time</b></span><span class=\"status-pill\">Overdue</span>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<ul><li><Badge><span>Active</span></Badge></li><li><Badge><span>Active</span></Badge></li><li><Badge><span>Active</span></Badge></li></ul>"
+      },
+      {
+        "ext": "html",
+        "source": "<span class=\"badge\">On time</span><span class=\"badge\">On time</span><span class=\"badge\">On time</span><span class=\"chip\">Drills</span><span class=\"chip\">Saws</span><span class=\"chip\">Ladders</span>"
+      },
+      {
+        "ext": "html",
+        "source": "<span class=\"badge\">On time</span><span class=\"badge\">On time</span><span class=\"badge\">On time</span><span class=\"badge\">Due today</span><span class=\"badge\">Overdue</span>"
+      },
+      {
+        "ext": "jsx",
+        "source": "const badges = [<Badge>Active</Badge>, <Badge>Active</Badge>, <Badge>Active</Badge>];"
+      },
+      {
+        "ext": "jsx",
+        "source": "const list = (<p><Badge>Active</Badge>, <Badge>Active</Badge>, <Badge>Active</Badge></p>);"
+      }
+    ],
+    "misses": [
+      {
+        "ext": "html",
+        "source": "<span class=\"badge\">Overdue</span><span class=\"badge\">Overdue</span><span class=\"badge\">Overdue</span><span class=\"badge\">On time</span><span class=\"badge\">Due today</span>"
+      },
+      {
+        "ext": "html",
+        "source": "<span class=\"badge\">Due today</span><span class=\"badge\">Due today</span><span class=\"badge\">Due today</span><span class=\"badge\">Due Friday</span><span class=\"badge\">On hold</span><span class=\"badge\">Returned</span>"
+      },
+      {
+        "ext": "html",
+        "source": "<span class=\"badge\">On time</span><span class=\"badge\">On time</span>"
+      },
+      {
+        "ext": "html",
+        "source": "<div class=\"stage\">Planning</div><div class=\"stage\">Planning</div><div class=\"stage\">Planning</div>"
+      },
+      {
+        "ext": "html",
+        "source": "<div class=\"tag-list\">Garden</div><div class=\"tag-list\">Garden</div><div class=\"tag-list\">Garden</div>"
+      },
+      {
+        "ext": "html",
+        "source": "<span class=\"badge\" title=\"Status\"></span><span class=\"badge\" title=\"Status\"></span><span class=\"badge\" title=\"Status\"></span>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<ul><Badge>Active</Badge><Badge>Paused</Badge><Badge>Active</Badge><Badge>Draft</Badge></ul>"
+      }
+    ]
+  },
+  "arrow-label": {
+    "hits": [
+      {
+        "ext": "html",
+        "source": "<a href=\"/reserve\">Reserve a tool →</a>"
+      },
+      {
+        "ext": "html",
+        "source": "<button>Reserve<span>→</span></button>"
+      },
+      {
+        "ext": "html",
+        "source": "<button>Reserve &rarr;</button>"
+      },
+      {
+        "ext": "html",
+        "source": "<a href=\"/d\">Next-day delivery →</a>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<Link href=\"/reserve\">Reserve →</Link>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<Button onClick={() => reserve(id)}>Reserve <ArrowRight /></Button>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<Button>Reserve &rarr;</Button>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<Button onClick={() => { if (a > b) { go({ to: \"}\" }); } }}>Reserve →</Button>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<Button>Reserve (beta)<ArrowRight /></Button>"
+      },
+      {
+        "ext": "vue",
+        "source": "<template><p>It's {{ name }}</p><button @click=\"a > b\">Reserve →</button></template>"
+      }
+    ],
+    "misses": [
+      {
+        "ext": "html",
+        "source": "<a href=\"/p/2\">Next page →</a><a href=\"/old\">Older loans →</a>"
+      },
+      {
+        "ext": "html",
+        "source": "<a href=\"https://example.com\">Opening hours ↗</a>"
+      },
+      {
+        "ext": "html",
+        "source": "<button aria-label=\"Next month\">→</button>"
+      },
+      {
+        "ext": "html",
+        "source": "<p>Oslo → Bergen →</p>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<button aria-label=\"Next\"><ArrowRight /></button>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<Link href=\"https://example.com\">Opening hours <ArrowUpRight /></Link>"
+      },
+      {
+        "ext": "html",
+        "source": "<a href=\"/2\">Next→</a><a href=\"/2\">Next&#8594;</a>"
+      },
+      {
+        "ext": "html",
+        "source": "<button><svg><title>Go</title></svg>→</button>"
+      },
+      {
+        "ext": "jsx",
+        "source": "const title = \"Was: <button>Reserve →</button>\"; export const A = () => <div>Safe</div>;"
+      }
+    ]
+  },
+  "raw-enum": {
+    "hits": [
+      {
+        "ext": "html",
+        "source": "<td>AWAITING_PICKUP</td>"
+      },
+      {
+        "ext": "html",
+        "source": "<p>Status: in_progress</p>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<td>{\"PENDING_REVIEW\"}</td>"
+      },
+      {
+        "ext": "jsx",
+        "source": "export function Row() { return <td><span>AWAITING_PICKUP</span></td>; }"
+      },
+      {
+        "ext": "jsx",
+        "source": "export function Row() { return <td>AWAITING_PICKUP</td>; }"
+      },
+      {
+        "ext": "jsx",
+        "source": "const cells = [<td>AWAITING_PICKUP</td>, <td>Ready</td>];"
+      },
+      {
+        "ext": "jsx",
+        "source": "<p>Set <code>API_KEY</code>, then the status is AWAITING_PICKUP.</p>"
+      },
+      {
+        "ext": "tsx",
+        "source": "const key = <code>API_KEY</code>;\nexport const C = () => <Table<Loan> rows={rows}><td>AWAITING_PICKUP</td></Table>;"
+      },
+      {
+        "ext": "svelte",
+        "source": "{#if is_open}<p>It's AWAITING_PICKUP</p>{/if}"
+      },
+      {
+        "ext": "tsx",
+        "source": "const pick = <T = string>(row: T) => row;\nexport const A = () => <Table><tr><td>AWAITING_PICKUP</td></tr></Table>;"
+      }
+    ],
+    "misses": [
+      {
+        "ext": "html",
+        "source": "<pre><em>USER_ID</em></pre><p>Set <code>API_KEY</code> first.</p>"
+      },
+      {
+        "ext": "html",
+        "source": "<a href=\"/m\">drill_manual.pdf</a><p>Ask @river_club or see /docs/loan_rules</p>"
+      },
+      {
+        "ext": "html",
+        "source": "<span class=\"material-icons\">shopping_cart</span>"
+      },
+      {
+        "ext": "html",
+        "source": "<p>Hello {{ first_name }}</p>"
+      },
+      {
+        "ext": "html",
+        "source": "<img alt=\"IMG_2041\" src=\"a.jpg\"><script>const DUE_DATE = 1;</script>"
+      },
+      {
+        "ext": "jsx",
+        "source": "const DEFAULT_STATUS = \"active\"; const max_items = 10; export const A = () => <p>Hello</p>;"
+      },
+      {
+        "ext": "jsx",
+        "source": "<ul>{rows.map((r) => { const due_date = r.due_at; return <li>{due_date}</li>; })}</ul>"
+      },
+      {
+        "ext": "tsx",
+        "source": "const [s, setS] = useState<Loan>(DEFAULT_LOAN); const list: Array<Loan> = ALL_LOANS; return <p>Hello</p>;"
+      },
+      {
+        "ext": "jsx",
+        "source": "<p>{is_open && <b>Open</b>}</p>"
+      },
+      {
+        "ext": "html",
+        "source": "<p>See https://example.com/loans?page=2&sort_by=due_date</p>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<div>{a ? <Foo /> : is_pending ? <Bar /> : <Baz />}</div>"
+      },
+      {
+        "ext": "tsx",
+        "source": "const id = <T,>(x: T) => x; type F = <T>(x: T) => MAX_LEN; if (a < b && c > d) MAX_LEN; export default () => <p>Hello</p>;"
+      },
+      {
+        "ext": "jsx",
+        "source": "const text = `<b>IN_PROGRESS</b>`; /* <b>IN_PROGRESS</b> */ export const A = () => <p>Hello {/* IN_PROGRESS */}</p>;"
+      },
+      {
+        "ext": "svelte",
+        "source": "{#each due_loans as loan}<td>{loan.due_at}</td>{/each}"
+      },
+      {
+        "ext": "astro",
+        "source": "---\nconst max_items = \"<b>IN_PROGRESS</b>\";\n---\n<ul>{loans.map((due_loan) => <li>{due_loan}</li>)}</ul>"
+      },
+      {
+        "ext": "tsx",
+        "source": "const first = <T extends Loan>(items: T[]) => MAX_ITEMS; export default () => <p>Hello</p>;"
+      },
+      {
+        "ext": "tsx",
+        "source": "type Render = <T>(row: T) => React.ReactNode; const SHOW_STATUS = true; export default () => <Table><tr><td>Safe</td></tr></Table>;"
+      },
+      {
+        "ext": "tsx",
+        "source": "type Render = <T = string>(row: T) => React.ReactNode; const SHOW_STATUS = true; export default () => <p>Safe</p>;"
+      },
+      {
+        "ext": "tsx",
+        "source": "const pick = <const T>(row: T) => MAX_ITEMS; export default () => <p>Safe</p>;"
+      },
+      {
+        "ext": "tsx",
+        "source": "export const A = ({ rows }: Props) => <Table<Record<string, Loan>> rows={rows} />;\nconst default_sort = \"due_date\";"
+      },
+      {
+        "ext": "tsx",
+        "source": "const pick = <T,>(row: T) => MAX_ITEMS; const same = <T>(row: T) => MAX_ITEMS; export default () => <T>Safe</T>;"
+      },
+      {
+        "ext": "svelte",
+        "source": "{#if late}<p>Late</p>{/if }<p>{loan.due_at}</p>"
+      }
+    ]
+  },
+  "sparkle-icon": {
+    "hits": [
+      {
+        "ext": "jsx",
+        "source": "<Button><Sparkles />Suggest a tool</Button>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<IconSparkles size={16} />"
+      },
+      {
+        "ext": "jsx",
+        "source": "<SparklesIcon className=\"h-4\" />"
+      },
+      {
+        "ext": "jsx",
+        "source": "<Icon name=\"sparkles\" />"
+      },
+      {
+        "ext": "html",
+        "source": "<i class=\"lucide lucide-sparkles\"></i>"
+      },
+      {
+        "ext": "html",
+        "source": "<i data-lucide=\"sparkles\"></i>"
+      },
+      {
+        "ext": "html",
+        "source": "<svg><use href=\"#sparkles\"/></svg>"
+      },
+      {
+        "ext": "html",
+        "source": "<svg><use xlink:href=\"#icon-sparkle\"/></svg>"
+      },
+      {
+        "ext": "html",
+        "source": "<span class=\"material-symbols-outlined\">auto_awesome</span>"
+      },
+      {
+        "ext": "html",
+        "source": "<span class=material-icons>auto_awesome</span>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<Button icon={<Sparkles />}>Suggest a tool</Button>"
+      },
+      {
+        "ext": "html",
+        "source": "<button data-icon=\"sparkles\">Suggest a tool</button>"
+      },
+      {
+        "ext": "tsx",
+        "source": "export const A = () => <Table<Array<Loan>, () => void> rows={rows} data-icon=\"sparkles\"><td>Drill</td></Table>;"
+      },
+      {
+        "ext": "svelte",
+        "source": "<Icon name=sparkles/>"
+      }
+    ],
+    "misses": [
+      {
+        "ext": "html",
+        "source": "<a href=\"/events/sparkle-night\">Sparkle night</a>"
+      },
+      {
+        "ext": "html",
+        "source": "<a href=\"/sparkles\">Catalogue</a>"
+      },
+      {
+        "ext": "html",
+        "source": "<input name=\"sparkle_finish\"><input name=\"sparkles\">"
+      },
+      {
+        "ext": "html",
+        "source": "<span class=\"sparkline\"></span><div class=\"sparkling-water\">Sparkling water</div><i class=\"sparkler\"></i>"
+      },
+      {
+        "ext": "html",
+        "source": "<img src=\"a.jpg\" alt=\"Sparkles the dog\"><p>Sparkles</p>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<Sparkline points={points} />"
+      },
+      {
+        "ext": "jsx",
+        "source": "// Was: <Sparkles />\nexport const A = () => <div>Safe</div>;"
+      },
+      {
+        "ext": "html",
+        "source": "<button name=\"sparkles\">Save</button>"
+      }
+    ]
+  },
+  "mixed-dates": {
+    "hits": [
+      {
+        "ext": "html",
+        "source": "<td>12 Mar</td><td>2026-03-12</td>"
+      },
+      {
+        "ext": "html",
+        "source": "<td>12 March 2026</td><td>March 14, 2026</td>"
+      },
+      {
+        "ext": "html",
+        "source": "<td>3/12/26</td><td>14th Mar</td>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<tr><td>12 Mar</td><td>{\"2026-03-12\"}</td></tr>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<p>Use <code>due</code>, 12 Mar or 2026-03-12.</p>"
+      }
+    ],
+    "misses": [
+      {
+        "ext": "html",
+        "source": "<p>Saturday 12 April, 9:00–12:00</p><p>12 April 10:00</p><p>12 April 2026</p>"
+      },
+      {
+        "ext": "html",
+        "source": "<td>12 Mar</td><td>14 March</td><td>2 hours ago</td><td>March 2026</td>"
+      },
+      {
+        "ext": "html",
+        "source": "<p>Up to 3 may join. Open 24/7.</p><p>2026-03-12</p>"
+      },
+      {
+        "ext": "html",
+        "source": "<time datetime=\"2026-03-12\" title=\"2026-03-12\">12 Mar</time><input placeholder=\"2026-03-12\">"
+      },
+      {
+        "ext": "html",
+        "source": "<p>12 Mar</p><pre>2026-03-12</pre>"
+      },
+      {
+        "ext": "html",
+        "source": "<td>9 May</td><td>27 April</td><td>11 June</td>"
+      },
+      {
+        "ext": "jsx",
+        "source": "const from = \"2026-03-12\"; export const A = () => <td>12 Mar</td>;"
+      }
+    ]
+  },
+  "row-link": {
+    "hits": [
+      {
+        "ext": "html",
+        "source": "<a href=\"/loans/1\">View</a><a href=\"/loans/1\">View</a><a href=\"/loans/1\">View</a>"
+      },
+      {
+        "ext": "html",
+        "source": "<a href=\"/loans/1\" aria-label=\"View details\"><span>View details</span></a><a href=\"/loans/1\" aria-label=\"View details\"><span>View details</span></a><a href=\"/loans/1\" aria-label=\"View details\"><span>View details</span></a>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<ul><li><Link href=\"/loans/1\">View</Link></li><li><Link href=\"/loans/1\">View</Link></li><li><Link href=\"/loans/1\">View</Link></li></ul>"
+      },
+      {
+        "ext": "jsx",
+        "source": "const links = [<Link href=\"/loans/1\">View</Link>, <Link href=\"/loans/2\">View</Link>, <Link href=\"/loans/3\">View</Link>];"
+      },
+      {
+        "ext": "jsx",
+        "source": "<ul><Button asChild><Link href=\"/loans/1\">View</Link></Button><Button asChild><Link href=\"/loans/1\">View</Link></Button><Button asChild><Link href=\"/loans/1\">View</Link></Button></ul>"
+      }
+    ],
+    "misses": [
+      {
+        "ext": "html",
+        "source": "<a href=\"/a\">View</a><a href=\"/b\">View</a>"
+      },
+      {
+        "ext": "html",
+        "source": "<button aria-label=\"More\">⋯</button><button>More</button><button aria-label=\"More\">⋯</button><button>More</button><button aria-label=\"More\">⋯</button><button>More</button>"
+      },
+      {
+        "ext": "html",
+        "source": "<a href=\"/a\">View the drill</a><a href=\"/b\">View the saw</a><a href=\"/c\">View the ladder</a>"
+      },
+      {
+        "ext": "html",
+        "source": "<p>Open</p><p>Open</p><p>Open</p>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<nav><Link href=\"/a\">View</Link>, <Link href=\"/b\">View</Link>, <Link href=\"/c\">History</Link></nav>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<ul><Button asChild><Link href=\"/loans/1\">View</Link></Button><Button asChild><Link href=\"/loans/1\">View</Link></Button></ul>"
+      }
+    ]
+  },
+  "repeated-string": {
+    "hits": [
+      {
+        "ext": "html",
+        "source": "<a href=\"/a\">View details</a><p>Riverside tool library</p><a href=\"/a\">View details</a><p>Riverside tool library</p><a href=\"/a\">View details</a><p>Riverside tool library</p>"
+      },
+      {
+        "ext": "html",
+        "source": "<p>Go now &rarr;</p><p>Go now &rarr;</p><p>Go now &rarr;</p>"
+      },
+      {
+        "ext": "jsx",
+        "source": "<ul><Button asChild><Link href=\"/loans/1\">View details</Link></Button><Button asChild><Link href=\"/loans/1\">View details</Link></Button><li>View details</li></ul>"
+      }
+    ],
+    "misses": [
+      {
+        "ext": "html",
+        "source": "<a href=\"/a\">View details</a><a href=\"/a\">View details</a><a href=\"/a\">View details</a>"
+      }
+    ]
+  }
+}

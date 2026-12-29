@@ -4,8 +4,11 @@
 //   node taste-scan.mjs <file-or-folder>... [--json]
 //
 // Reads HTML, JSX, TSX, Vue, Svelte and Astro files, pulls out the visible
-// strings and the styles, and flags candidates for patterns 1-6. Every hit is
-// a candidate: confirm it on the rendered screen before reporting it.
+// strings and the styles, and flags candidates for patterns 1-6 and 8. Every
+// hit is a candidate: confirm it on the rendered screen before reporting it.
+// Rows from one .map() appear once in source, so the rules that count repeats
+// see them only in rendered HTML. The element rules also skip text that code
+// picks, such as {late ? "Overdue" : "On time"}.
 // Exit codes: 0 no findings, 2 findings, 1 a target couldn't be read.
 
 import fs from "node:fs";
@@ -168,6 +171,12 @@ export const RULE_IDS = [
   "tinted-pill",
   "heavy-panel",
   "traffic-light",
+  "default-badge",
+  "arrow-label",
+  "raw-enum",
+  "sparkle-icon",
+  "mixed-dates",
+  "row-link",
 ];
 
 // --- Extraction --------------------------------------------------------------
@@ -201,7 +210,13 @@ function blank(match) {
   return match.replace(/[^\n]/g, " ");
 }
 
-// Returns visible strings in document order, with the tag they sit in.
+const TAG_RE =
+  /<\/?([A-Za-z][\w.:-]*)((?:[^>"'{]|"[^"]*"|'[^']*'|\{[^}]*\})*)>/g;
+
+const isHtml = (ext) => ext === ".html" || ext === ".htm";
+
+// Returns visible strings in document order, with the tag they sit in, the
+// styles, and the source with comments, styles and scripts blanked.
 export function extract(source, ext) {
   const styles = [];
   let body = source.replace(/<!--[\s\S]*?-->/g, blank);
@@ -217,8 +232,7 @@ export function extract(source, ext) {
 
   const strings = [];
   const stack = [];
-  const tagRe =
-    /<\/?([A-Za-z][\w.:-]*)((?:[^>"'{]|"[^"]*"|'[^']*'|\{[^}]*\})*)>/g;
+  const tagRe = new RegExp(TAG_RE);
   let last = 0;
   let match = tagRe.exec(body);
   const pushText = (raw, offset) => {
@@ -274,7 +288,7 @@ export function extract(source, ext) {
     match = tagRe.exec(body);
   }
   pushText(body.slice(last), last);
-  return { strings, styles };
+  return { strings, styles, body };
 }
 
 const VOID = new Set([
@@ -292,6 +306,300 @@ const VOID = new Set([
   "track",
   "wbr",
 ]);
+
+const RIGHT_ARROW_ICON = /^(?:Icon)?Arrow(?:Narrow|Long|Small)?Right(?:Icon)?$/;
+
+function decodeArrows(text) {
+  return text
+    .replace(/&rarr;|&#8594;|&#x2192;/gi, "→")
+    .replace(/&nearr;|&#8599;|&#x2197;/gi, "↗");
+}
+
+// Splits HTML into open, close and text tokens.
+function* htmlTokens(body) {
+  const text = (from, to) => ({
+    type: "text",
+    text: body.slice(from, to).replace(/\{\{[^}]*\}\}|\{%[^%]*%\}/g, " "),
+    offset: from,
+  });
+  let last = 0;
+  for (const match of body.matchAll(TAG_RE)) {
+    yield text(last, match.index);
+    const [whole, raw, source] = match;
+    last = match.index + whole.length;
+    const name = raw.toLowerCase();
+    if (whole.startsWith("</")) yield { type: "close", name };
+    else {
+      const attrs = {};
+      for (const m of source.matchAll(
+        /([^\s"'<>/=]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>=`]+?)(?=\/?$|\s))/g,
+      ))
+        attrs[m[1].toLowerCase()] = m[2] ?? m[3] ?? m[4];
+      const empty = /\/\s*>$/.test(whole) || VOID.has(name);
+      yield { type: "open", name, attrs, empty, offset: match.index };
+    }
+  }
+  yield text(last, body.length);
+}
+
+const TAG_NAME = /<([A-Za-z_$][\w$.:-]*)(?=[\s/<>])/y;
+const CLOSE_TAG = /<\/\s*([\w$.:-]*)\s*>/y;
+const ATTR_NAME = /[^\s"'<>/={}]+/y;
+const REGEX = /\/(?:[^/\\\n[]|\\.|\[(?:[^\]\\\n]|\\.)*\])+\/[a-z]*/y;
+const WORD = /[\w$]+/y;
+// A child that is only a string, such as {"On time"}.
+const STRING_CHILD = /\{\s*(["'`])((?:(?!\1)[^\\\n{}])*)\1\s*\}/y;
+const BLOCK_END = /\{\s*\/\w+\s*\}/y;
+// After one of these, "<" starts an element and "/" starts a regex.
+const BEFORE_VALUE =
+  /^(?:|[([{,;=:?&|!>+\-*%~^]|return|default|case|yield|await|else|do|typeof|in|of)$/;
+
+// Splits a component file into the same tokens. It tracks whether it is in
+// code, a tag or text, so comments, strings, comparisons and TypeScript type
+// arguments don't count as elements. JSX and TSX start in code. Vue, Svelte
+// and Astro start in markup.
+//
+// In code, <T>(row: T) looks like a tag. JSX always closes its tags, so a tag
+// that never closes was a type parameter, and reading goes on from there.
+function componentTokens(source, ext) {
+  const tokens = [];
+  const end = source.length;
+  const lastClose = new Map();
+  for (const m of source.matchAll(new RegExp(CLOSE_TAG, "g")))
+    lastClose.set(m[1], m.index);
+  const notElements = new Set();
+  let i = 0;
+  const at = (re) => {
+    re.lastIndex = i;
+    return re.exec(source);
+  };
+  const skipPast = (text) => {
+    const found = source.indexOf(text, i);
+    i = found < 0 ? end : found + text.length;
+  };
+  const skipString = (quote) => {
+    for (i++; i < end && source[i] !== quote && source[i] !== "\n"; i++)
+      if (source[i] === "\\") i++;
+    i++;
+  };
+  const skipTemplate = () => {
+    for (i++; i < end && source[i] !== "`"; )
+      if (source[i] === "\\") i += 2;
+      else if (source.startsWith("${", i)) {
+        i += 2;
+        code();
+      } else i++;
+    i++;
+  };
+  const skipComment = () => {
+    if (source.startsWith("//", i)) skipPast("\n");
+    else if (source.startsWith("/*", i)) skipPast("*/");
+    else return false;
+    return true;
+  };
+  const skipTypeArguments = () => {
+    let depth = 0;
+    do {
+      if (source.startsWith("=>", i)) i++;
+      else if (source[i] === "<") depth++;
+      else if (source[i] === ">") depth--;
+      i++;
+    } while (i < end && depth > 0);
+  };
+  const isTag = () => source.startsWith("<>", i) || at(TAG_NAME);
+  // Reads one element in code. Steps back if it never closes.
+  const readElement = () => {
+    const from = i;
+    const count = tokens.length;
+    if (!notElements.has(from) && isTag() && markup(false)) return true;
+    notElements.add(from);
+    tokens.length = count;
+    i = from;
+    return false;
+  };
+
+  // Reads code up to the "}" that closes it, or to the end of the file.
+  function code() {
+    let depth = 0;
+    let previous = "";
+    while (i < end) {
+      const c = source[i];
+      if (/\s/.test(c)) {
+        i++;
+        continue;
+      }
+      if (skipComment()) continue;
+      const word = at(WORD);
+      if (word) {
+        previous = word[0];
+        i += previous.length;
+        continue;
+      }
+      const wantsValue = BEFORE_VALUE.test(previous);
+      previous = c;
+      if (c === '"' || c === "'") skipString(c);
+      else if (c === "`") skipTemplate();
+      else if (c === "<" && wantsValue && readElement()) previous = ")";
+      else if (c === "/" && wantsValue && at(REGEX)) {
+        i += at(REGEX)[0].length;
+        previous = ")";
+      } else {
+        i++;
+        if (c === "{") depth++;
+        if (c === "}" && depth-- === 0) return;
+      }
+    }
+  }
+
+  // Reads one opening tag, and returns its name if it still needs a close.
+  function openTag() {
+    const offset = i;
+    const name = at(TAG_NAME)[1];
+    i += name.length + 1;
+    if (source[i] === "<") skipTypeArguments();
+    const attrs = {};
+    let empty = VOID.has(name);
+    while (i < end && source[i] !== ">") {
+      if (skipComment()) continue;
+      const attr = at(ATTR_NAME);
+      if (source[i] === "{") {
+        i++;
+        code();
+      } else if (attr) {
+        i += attr[0].length;
+        const equals = at(/\s*=\s*/y);
+        if (!equals) continue;
+        i += equals[0].length;
+        const key = attr[0] === "className" ? "class" : attr[0];
+        const literal = at(STRING_CHILD);
+        const quote = source[i];
+        if (literal) {
+          attrs[key] = literal[2];
+          i += literal[0].length;
+        } else if (quote === '"' || quote === "'") {
+          const from = ++i;
+          skipPast(quote);
+          attrs[key] = source.slice(from, i - 1);
+        } else if (quote !== "{") {
+          const bare = at(/[^\s"'<>=`]+?(?=\/?>|\s|$)/y);
+          if (bare) {
+            attrs[key] = bare[0];
+            i += bare[0].length;
+          }
+        }
+      } else {
+        if (source.startsWith("/>", i)) empty = true;
+        i++;
+      }
+    }
+    i++;
+    tokens.push({ type: "open", name, attrs, empty, offset });
+    return empty ? undefined : name;
+  }
+
+  // Reads elements and text until the first element closes, and returns
+  // whether it did. A whole template is read to the end of the file.
+  function markup(wholeFile) {
+    const open = [];
+    let text = "";
+    let offset = i;
+    const flush = () => {
+      if (text.trim()) tokens.push({ type: "text", text, offset });
+      text = "";
+    };
+    while (i < end) {
+      if (!text) offset = i;
+      const close = at(CLOSE_TAG);
+      const child = at(STRING_CHILD);
+      if (close) {
+        flush();
+        tokens.push({ type: "close", name: close[1] });
+        i += close[0].length;
+        const from = open.lastIndexOf(close[1]);
+        if (from >= 0) open.length = from;
+      } else if (source.startsWith("<>", i)) {
+        flush();
+        i += 2;
+        open.push("");
+        if (!wholeFile && !(lastClose.get("") >= i)) return false;
+      } else if (at(TAG_NAME)) {
+        flush();
+        const name = openTag();
+        if (name) open.push(name);
+        if (!wholeFile && name && !(lastClose.get(name) >= i)) return false;
+      } else if (child) {
+        text += child[2];
+        i += child[0].length;
+        continue;
+      } else if (
+        source[i] === "{" &&
+        (ext !== ".vue" || source[i + 1] === "{")
+      ) {
+        flush();
+        const block = at(BLOCK_END);
+        i += block ? block[0].length : 1;
+        if (!block) code();
+        continue;
+      } else {
+        text += source[i++];
+        continue;
+      }
+      if (!wholeFile && open.length === 0) return true;
+    }
+    flush();
+    return false;
+  }
+
+  if (ext === ".jsx" || ext === ".tsx") while (i < end) code();
+  else {
+    const frontmatter = ext === ".astro" && at(/\s*---[\s\S]*?\n---/y);
+    if (frontmatter) i = frontmatter[0].length;
+    markup(true);
+  }
+  return tokens;
+}
+
+// Walks the elements in a cleaned body. extract() keeps only the direct parent
+// of each string. This keeps the raw component name, every ancestor, and the
+// visible text inside each element, where a right-arrow icon counts as "→".
+export function walk(body, ext) {
+  const nodes = [];
+  const texts = [];
+  const open = [];
+  const tokens = isHtml(ext) ? htmlTokens(body) : componentTokens(body, ext);
+  for (const token of tokens) {
+    if (token.type === "text") {
+      const text = decode(decodeArrows(token.text)).replace(/\s+/g, " ").trim();
+      // The title of an SVG names it for screen readers. It isn't on screen.
+      const hidden = open.some(
+        (n, at) => n.name === "svg" && open[at + 1]?.name === "title",
+      );
+      if (!text || hidden) continue;
+      for (const node of open) node.parts.push(text);
+      texts.push({ text, offset: token.offset, ancestors: [...open] });
+    } else if (token.type === "close") {
+      const at = open.map((n) => n.name).lastIndexOf(token.name);
+      if (at < 0) continue;
+      open[at].closed = true;
+      open.length = at;
+    } else {
+      const { name, attrs, offset } = token;
+      const node = {
+        name,
+        attrs,
+        offset,
+        closed: false,
+        parts: [],
+        ancestors: [...open],
+      };
+      nodes.push(node);
+      if (RIGHT_ARROW_ICON.test(name)) for (const n of open) n.parts.push("→");
+      if (!token.empty) open.push(node);
+    }
+  }
+  for (const node of nodes) node.text = node.parts.join(" ");
+  return { nodes, texts };
+}
 
 // --- Colour ------------------------------------------------------------------
 
@@ -514,7 +822,7 @@ const INTERACTIVE = new Set([
 const EYEBROW_CLASS =
   /\b(eyebrow|kicker|overline|pre-?title|section-label|tagline)\b/i;
 
-function structureFindings(strings, styles, source) {
+function structureFindings(strings, styles, source, reported) {
   const findings = [];
   const upperClasses = eyebrowClasses(styles);
   for (let i = 0; i < strings.length; i++) {
@@ -598,6 +906,7 @@ function structureFindings(strings, styles, source) {
   for (const s of strings) {
     if (wordCount(s.text) < 2 || s.text.length < 12) continue;
     const key = s.text.toLowerCase();
+    if (reported.has(key)) continue;
     if (!counts.has(key)) counts.set(key, []);
     counts.get(key).push(s);
   }
@@ -633,6 +942,184 @@ function structureFindings(strings, styles, source) {
   return findings;
 }
 
+// --- Element checks ----------------------------------------------------------
+
+const ACTION = new Set(["a", "button", "Link", "Button"]);
+const CODE = new Set(["code", "pre", "kbd", "samp"]);
+const FORM = new Set(["input", "select", "textarea", "form", "meta"]);
+const MATERIAL_ICON = /\bmaterial-(?:icons|symbols)/;
+
+const BADGE_CLASS = /(?:^|[-_])(?:badge|pill|chip|tag|lozenge)$/i;
+const BADGE_COMPONENT =
+  /^[A-Z]\w*(?:Badge|Pill|Chip|Tag|Lozenge)$|^(?:Badge|Pill|Chip|Tag|Lozenge)$/;
+// A status that names a problem earns its badge, however often it appears.
+const PROBLEM =
+  /\b(?:overdue|late|failed|error|blocked|expired|missing|urgent|declined)\b/i;
+
+const SEQUENCE =
+  /^(?:go to )?(?:next|previous|newer|older|later|earlier)(?=\s|→|$)/i;
+const VAGUE_LINK = /^(?:view|open|details|view details|see details)$/i;
+
+const RAW_ENUM =
+  /(?<![\w./@#-])(?:[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+|[a-z][a-z0-9]*(?:_[a-z0-9]+)+)(?![\w/@-]|\.\w)/;
+
+const URL_RE = /\bhttps?:\/\/\S+/g;
+
+const SPARKLE_NAME = /[Ss]parkles?(?![a-z])/;
+const SPARKLE_TOKEN = /(?:^|[-_:#/])sparkles?(?:$|[-_])/i;
+
+const MONTH =
+  "(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)";
+// One pass, left to right, so "12 April 10:00" is one date and not two.
+const DATE_RE = new RegExp(
+  [
+    "(?<iso>\\b\\d{4}-\\d{2}-\\d{2}\\b)",
+    "(?<slashes>\\b\\d{1,2}/\\d{1,2}/(?:\\d{4}|\\d{2})\\b)",
+    `(?<dayMonth>\\b\\d{1,2}(?:st|nd|rd|th)?\\s+${MONTH}\\b)`,
+    `(?<monthDay>\\b${MONTH}\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?\\b(?!:))`,
+  ].join("|"),
+  "g",
+);
+
+const badgeFamily = (node) =>
+  BADGE_COMPONENT.test(node.name)
+    ? node.name
+    : (node.attrs.class || "").split(/\s+/).find((c) => BADGE_CLASS.test(c));
+
+function isSparkle({ name, attrs, text }) {
+  if (/^[A-Z]/.test(name) && SPARKLE_NAME.test(name)) return true;
+  if (FORM.has(name)) return false;
+  const classes = attrs.class || "";
+  if (MATERIAL_ICON.test(classes) && text === "auto_awesome") return true;
+  if (
+    /^(?:i|span|svg)$/.test(name) &&
+    classes.split(/\s+/).some((c) => SPARKLE_TOKEN.test(c))
+  )
+    return true;
+  return Object.entries(attrs).some(
+    ([key, value]) =>
+      SPARKLE_TOKEN.test(value) &&
+      (key === "icon" ||
+        /^data-(?:\w+-)?(?:icon|lucide|feather)$/.test(key) ||
+        (key === "name" && /icon/i.test(name)) ||
+        (/^(?:xlink:)?href$/.test(key) && name === "use")),
+  );
+}
+
+function groupBy(items, keyOf) {
+  const groups = new Map();
+  for (const item of items) {
+    const key = keyOf(item);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
+  }
+  return [...groups.values()];
+}
+
+function elementFindings({ nodes, texts }, source) {
+  const findings = [];
+  const add = (offset, pattern, rule, text, question) =>
+    findings.push({
+      line: lineAt(source, offset),
+      pattern,
+      rule,
+      severity: "review",
+      text,
+      question,
+    });
+
+  // The same badge on most rows marks the normal state.
+  const badges = nodes.filter((n) => n.closed && n.text && badgeFamily(n));
+  const outer = new Set(badges.flatMap((n) => n.ancestors));
+  const innermost = badges.filter((n) => !outer.has(n));
+  for (const family of groupBy(innermost, badgeFamily))
+    for (const same of groupBy(family, (n) => n.text.toLowerCase()))
+      if (
+        same.length >= 3 &&
+        same.length * 5 >= family.length * 3 &&
+        !PROBLEM.test(same[0].text)
+      )
+        add(
+          same[0].offset,
+          1,
+          "default-badge",
+          `${same[0].text} (×${same.length} of ${family.length})`,
+          "The same badge on most rows. Is this the normal state? Badge only the exception.",
+        );
+
+  // <Button asChild><Link>View</Link></Button> is one control, so skip a
+  // wrapper that has the same label as the action inside it.
+  const closed = nodes.filter((n) => n.closed && ACTION.has(n.name));
+  const wrappers = new Set(
+    closed.flatMap((n) => n.ancestors.filter((a) => a.text === n.text)),
+  );
+  const actions = closed.filter((n) => !wrappers.has(n));
+  for (const { text, offset } of actions)
+    if (/[\p{L}\p{N}].*→$/u.test(text) && !SEQUENCE.test(text))
+      add(
+        offset,
+        1,
+        "arrow-label",
+        text,
+        "An arrow on a button or link. Does it show direction, or is it decoration?",
+      );
+
+  const vague = actions.filter((n) => VAGUE_LINK.test(n.text));
+  for (const same of groupBy(vague, (n) => n.text.toLowerCase()))
+    if (same.length >= 3)
+      add(
+        same[0].offset,
+        8,
+        "row-link",
+        `${same[0].text} (×${same.length})`,
+        "The same small link on every row. Should the whole row open it?",
+      );
+
+  for (const node of nodes)
+    if (isSparkle(node))
+      add(
+        node.offset,
+        4,
+        "sparkle-icon",
+        `<${node.name}> sparkle icon`,
+        "A sparkle icon. Use an icon for the action, or none.",
+      );
+
+  const copy = texts.filter(
+    (t) =>
+      !t.ancestors.some(
+        (n) => CODE.has(n.name) || MATERIAL_ICON.test(n.attrs.class || ""),
+      ),
+  );
+  for (const { text, offset } of copy)
+    if (RAW_ENUM.test(text.replace(URL_RE, " ")))
+      add(
+        offset,
+        3,
+        "raw-enum",
+        text,
+        "A raw value from the code. Say it in the person's words.",
+      );
+
+  const formats = new Map();
+  for (const { text, offset } of copy)
+    for (const m of text.matchAll(DATE_RE)) {
+      const kind = Object.keys(m.groups).find((k) => m.groups[k]);
+      if (!formats.has(kind)) formats.set(kind, { sample: m[0], offset });
+    }
+  if (formats.size >= 2) {
+    const samples = [...formats.values()];
+    add(
+      samples[1].offset,
+      5,
+      "mixed-dates",
+      samples.map((f) => f.sample).join(", "),
+      "Dates written in more than one format. Pick one, or state the rule for two.",
+    );
+  }
+  return findings;
+}
+
 // --- Driver ------------------------------------------------------------------
 
 export function scanSource(source, file = "input.html") {
@@ -643,7 +1130,7 @@ export function scanSource(source, file = "input.html") {
       ...f,
     }));
   }
-  const { strings, styles } = extract(source, ext);
+  const { strings, styles, body } = extract(source, ext);
   const findings = [];
   for (const s of strings) {
     for (const rule of STRING_RULES) {
@@ -662,7 +1149,15 @@ export function scanSource(source, file = "input.html") {
         });
     }
   }
-  findings.push(...structureFindings(strings, styles, source));
+  const elements = elementFindings(walk(body, ext), source);
+  findings.push(...elements);
+  // row-link already covers its string, so repeated-string leaves it alone.
+  const reported = new Set(
+    elements
+      .filter((f) => f.rule === "row-link")
+      .map((f) => f.text.replace(/ \(×\d+\)$/, "").toLowerCase()),
+  );
+  findings.push(...structureFindings(strings, styles, source, reported));
   findings.push(...styleFindings(styles, source));
   findings.sort((a, b) => a.line - b.line || a.pattern - b.pattern);
   return findings.map((f) => ({ file, ...f }));
