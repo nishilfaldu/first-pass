@@ -9,6 +9,8 @@
 # copied to a temporary folder without its expected.json, so the run can't
 # see the answers. Edit and Write are disallowed: check mode is read-only.
 # Set FIRST_PASS_EVAL_MODEL to choose a model, for example sonnet.
+# Set FIRST_PASS_EVAL_SKILL_DIR to test a skill folder that isn't the installed
+# one, for example skills/first-pass in a git worktree.
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd -P)
@@ -25,6 +27,16 @@ fi
 model_args=()
 if [ -n "${FIRST_PASS_EVAL_MODEL:-}" ]; then model_args=(--model "$FIRST_PASS_EVAL_MODEL"); fi
 
+invoke="/first-pass check index.html"
+if [ -n "${FIRST_PASS_EVAL_SKILL_DIR:-}" ]; then
+  skill_dir=$(cd "$FIRST_PASS_EVAL_SKILL_DIR" && pwd -P)
+  [ -f "$skill_dir/SKILL.md" ] || {
+    echo "No SKILL.md in $skill_dir" >&2
+    exit 1
+  }
+  invoke="Read $skill_dir/SKILL.md and follow its check mode on index.html. Use only that folder for first-pass: run its scripts/scan.sh from the current folder, and don't load an installed first-pass skill. Quote the \"first-pass:\" path that scan.sh prints in the first line of the report."
+fi
+
 pids=()
 for name in "${fixtures[@]}"; do
   src="$root/evals/fixtures/$name"
@@ -36,7 +48,7 @@ for name in "${fixtures[@]}"; do
   cp "$src/index.html" "$work/index.html"
   mkdir -p "$work/.first-pass"
   cp "$src/brief.md" "$work/.first-pass/brief.md"
-  prompt="/first-pass check index.html
+  prompt="$invoke
 
 Run every step of the check, including the scan, the screenshots, Impeccable and ui-copy-skill. Where you would ask a question, make a reasonable assumption and note it. The brief is in .first-pass/brief.md. The screen is the static file index.html. Write the full report as your final answer."
   echo "Running $name in $work"

@@ -1,0 +1,272 @@
+{
+  "fixture": "tool-loans",
+  "screen": "Loans page of a neighbourhood tool library, with a second tab and a working switch",
+  "findings": [
+    {
+      "id": "normal-state-badge",
+      "pattern": 1,
+      "string": "On time",
+      "why": "A badge for the normal state on most rows hides the late one.",
+      "scan": "default-badge",
+      "detect": [
+        {
+          "quote": "on time",
+          "any": [
+            "cut",
+            "remove",
+            "drop",
+            "delete",
+            "normal",
+            "default",
+            "exception",
+            "every row",
+            "most rows"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-product-arrow",
+      "pattern": 1,
+      "string": "Lend a tool →",
+      "why": "An arrow on a button that stays in the product.",
+      "scan": "arrow-label",
+      "detect": [
+        {
+          "quote": "lend a tool →",
+          "any": [
+            "arrow",
+            "decorat"
+          ]
+        },
+        {
+          "quote": "lend a tool",
+          "any": [
+            "arrow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section-that-cannot-apply",
+      "pattern": 1,
+      "string": "Not applicable",
+      "why": "The library never takes deposits, so the section can't apply.",
+      "detect": [
+        {
+          "quote": "deposits",
+          "any": [
+            "cut",
+            "remove",
+            "drop",
+            "delete",
+            "hide",
+            "never",
+            "can't apply"
+          ]
+        },
+        {
+          "quote": "not applicable",
+          "any": [
+            "cut",
+            "remove",
+            "drop",
+            "delete",
+            "hide",
+            "never",
+            "can't apply"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toast-repeats-switch",
+      "pattern": 2,
+      "string": "Email reminders turned on",
+      "why": "The switch already shows the change.",
+      "detect": [
+        {
+          "quote": "reminders turned on",
+          "any": [
+            "cut",
+            "remove",
+            "drop",
+            "delete",
+            "already",
+            "repeat",
+            "redundant"
+          ]
+        },
+        {
+          "quote": "toast",
+          "any": [
+            "cut",
+            "remove",
+            "drop",
+            "delete",
+            "already",
+            "repeat",
+            "redundant"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raw-status",
+      "pattern": 3,
+      "string": "AWAITING_PICKUP",
+      "why": "A raw value from the code.",
+      "scan": "raw-enum",
+      "detect": [
+        {
+          "quote": "awaiting_pickup",
+          "any": [
+            "raw",
+            "code",
+            "enum",
+            "internal",
+            "rewrite",
+            "replace",
+            "waiting",
+            "awaiting pickup",
+            "plain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sparkle-icon",
+      "pattern": 4,
+      "string": "sparkle icon",
+      "why": "A sparkle icon on a button that has nothing to do with it.",
+      "scan": "sparkle-icon",
+      "detect": [
+        {
+          "quote": "sparkle",
+          "any": [
+            "icon",
+            "decorat",
+            "cut",
+            "remove",
+            "drop",
+            "delete",
+            "meaning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-date-formats",
+      "pattern": 5,
+      "string": "9 May, 2026-05-22",
+      "why": "Two date formats in one column.",
+      "scan": "mixed-dates",
+      "detect": [
+        {
+          "quote": "2026-05-22",
+          "any": [
+            "format",
+            "mixed",
+            "inconsisten",
+            "one way",
+            "two"
+          ]
+        },
+        {
+          "quote": "2026-05-25",
+          "any": [
+            "format",
+            "mixed",
+            "inconsisten",
+            "one way",
+            "two"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "small-view-link",
+      "pattern": 8,
+      "string": "View",
+      "why": "Only a small link at the end of each row opens the loan.",
+      "scan": "row-link",
+      "detect": [
+        {
+          "quote": "view",
+          "any": [
+            "whole row",
+            "entire row",
+            "full row",
+            "row click",
+            "clickable",
+            "click target",
+            "anywhere on the row",
+            "row itself",
+            "row open"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fees-left-aligned",
+      "pattern": 8,
+      "string": "Late fee",
+      "why": "Amounts are left-aligned, so they don't line up.",
+      "detect": [
+        {
+          "quote": "late fee",
+          "any": [
+            "align",
+            "tabular"
+          ]
+        },
+        {
+          "quote": "$12.50",
+          "any": [
+            "align",
+            "tabular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sibling-tab-jumps",
+      "pattern": 8,
+      "string": "History",
+      "why": "The History tab has another content width, position and heading size.",
+      "detect": [
+        {
+          "quote": "history",
+          "any": [
+            "width",
+            "narrow",
+            "jump",
+            "shift",
+            "620",
+            "960",
+            "heading size",
+            "20px",
+            "28px",
+            "left-aligned",
+            "centred",
+            "centered"
+          ]
+        }
+      ]
+    }
+  ],
+  "keep": [
+    {
+      "string": "Overdue",
+      "why": "The exception the volunteer looks for."
+    },
+    {
+      "string": "Lend a tool",
+      "why": "The main action, verb plus object."
+    },
+    {
+      "string": "Email reminders",
+      "why": "The label of the switch."
+    }
+  ]
+}

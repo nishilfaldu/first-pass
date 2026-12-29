@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool library loans</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; background: #fff; }
+  nav { display: flex; gap: 20px; padding: 16px 24px; border-bottom: 1px solid #e5e5e5; }
+  nav a { color: #555; text-decoration: none; }
+  nav a[aria-current] { color: #1a1a1a; text-decoration: underline; text-underline-offset: 6px; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+  main.history { max-width: 620px; margin: 0; padding: 20px 24px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+  h1 { font-size: 28px; margin: 0; }
+  .history h1 { font-size: 20px; font-weight: 500; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e5e5e5; font-size: 15px; }
+  th { font-size: 13px; font-weight: 500; color: #555; }
+  .scroll { overflow-x: auto; }
+  .badge { display: inline-block; padding: 2px 8px; border: 1px solid #767676; border-radius: 999px; font-size: 13px; }
+  .actions { display: flex; gap: 8px; }
+  button { font: inherit; padding: 8px 14px; border: 1px solid #1a1a1a; border-radius: 6px; background: #fff; color: #1a1a1a; }
+  button.primary { background: #1a1a1a; color: #fff; }
+  svg { width: 16px; height: 16px; vertical-align: -2px; fill: currentColor; }
+  .setting { display: flex; justify-content: space-between; align-items: center; max-width: 360px; }
+  [role="switch"] { width: 44px; height: 24px; padding: 2px; border-radius: 999px; background: #767676; border: 0; }
+  [role="switch"]::after { content: ""; display: block; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+  [role="switch"][aria-checked="true"] { background: #1a1a1a; }
+  [role="switch"][aria-checked="true"]::after { margin-left: 20px; }
+  .toast { position: fixed; right: 24px; bottom: 24px; padding: 12px 16px; border-radius: 6px; background: #1a1a1a; color: #fff; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<nav aria-label="Tool library">
+  <a href="#loans">Loans</a>
+  <a href="#history">History</a>
+</nav>
+
+<main id="loans">
+  <header>
+    <h1>Loans</h1>
+    <div class="actions">
+      <button type="button" data-open="Suggest a tool"><svg class="icon-sparkles" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg> Suggest a tool</button>
+      <button class="primary" type="button" data-open="Lend a tool">Lend a tool →</button>
+    </div>
+  </header>
+  <div class="scroll"><table>
+    <thead><tr><th>Tool</th><th>Borrower</th><th>Due</th><th>Status</th><th>Late fee</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>Tile cutter</td><td>Priya Nair</td><td>9 May</td><td><span class="badge">Overdue</span></td><td>$12.50</td><td><a href="#loans" data-open="Tile cutter">View</a></td></tr>
+      <tr><td>Cordless drill</td><td>Tomás Rivera</td><td>21 May</td><td><span class="badge">On time</span></td><td>$0.00</td><td><a href="#loans" data-open="Cordless drill">View</a></td></tr>
+      <tr><td>Extension ladder</td><td>June Okafor</td><td>2026-05-22</td><td><span class="badge">On time</span></td><td>$0.00</td><td><a href="#loans" data-open="Extension ladder">View</a></td></tr>
+      <tr><td>Hedge trimmer</td><td>Sam Whitlock</td><td>24 May</td><td><span class="badge">On time</span></td><td>$0.00</td><td><a href="#loans" data-open="Hedge trimmer">View</a></td></tr>
+      <tr><td>Belt sander</td><td>Mei Tanaka</td><td>2026-05-25</td><td><span class="badge">On time</span></td><td>$0.00</td><td><a href="#loans" data-open="Belt sander">View</a></td></tr>
+      <tr><td>Pressure washer</td><td>Owen Hughes</td><td>28 May</td><td>AWAITING_PICKUP</td><td>$0.00</td><td><a href="#loans" data-open="Pressure washer">View</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Deposits</h2>
+  <p>Not applicable</p>
+
+  <h2>Settings</h2>
+  <div class="setting">
+    <span id="reminders">Email reminders</span>
+    <button type="button" role="switch" aria-checked="false" aria-labelledby="reminders"></button>
+  </div>
+</main>
+
+<main id="history" class="history" hidden>
+  <header><h1>History</h1></header>
+  <table>
+    <thead><tr><th>Tool</th><th>Borrower</th><th>Returned</th></tr></thead>
+    <tbody>
+      <tr><td>Post hole digger</td><td>Ana Petrov</td><td>4 May</td></tr>
+      <tr><td>Wet vacuum</td><td>Luis Romero</td><td>2 May</td></tr>
+    </tbody>
+  </table>
+</main>
+
+<dialog aria-labelledby="dialog-title">
+  <h2 id="dialog-title"></h2>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<div class="toast" role="status" hidden>Email reminders turned on</div>
+
+<script>
+  const views = ["loans", "history"];
+  function route() {
+    const view = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "loans";
+    for (const id of views) document.getElementById(id).hidden = id !== view;
+    for (const a of document.querySelectorAll("nav a"))
+      a.toggleAttribute("aria-current", a.hash === `#${view}`);
+  }
+  addEventListener("hashchange", route);
+  route();
+
+  const dialog = document.querySelector("dialog");
+  for (const el of document.querySelectorAll("[data-open]"))
+    el.addEventListener("click", (event) => {
+      event.preventDefault();
+      dialog.querySelector("h2").textContent = el.dataset.open;
+      dialog.showModal();
+    });
+
+  const toggle = document.querySelector('[role="switch"]');
+  const toast = document.querySelector(".toast");
+  toggle.addEventListener("click", () => {
+    const on = toggle.getAttribute("aria-checked") !== "true";
+    toggle.setAttribute("aria-checked", on);
+    toast.textContent = `Email reminders turned ${on ? "on" : "off"}`;
+    toast.hidden = false;
+    setTimeout(() => { toast.hidden = true; }, 4000);
+  });
+</script>
+</body>
+</html>

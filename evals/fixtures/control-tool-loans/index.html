@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool library loans</title>
+<style>
+  html { scrollbar-gutter: stable; }
+  body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; background: #fff; }
+  nav { display: flex; gap: 20px; max-width: 960px; margin: 0 auto; padding: 16px 24px; }
+  nav a { color: #555; text-decoration: none; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+  nav a[aria-current] { color: #1a1a1a; border-bottom-color: #1a1a1a; }
+  nav a:last-child { margin-left: auto; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px; }
+  header { display: flex; justify-content: space-between; align-items: center; min-height: 40px; margin-bottom: 24px; }
+  h1 { font-size: 28px; margin: 0; }
+  h2 { font-size: 18px; margin: 40px 0 8px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e5e5e5; font-size: 15px; }
+  th { font-size: 13px; font-weight: 500; color: #555; }
+  th.fee, td.fee { text-align: right; font-variant-numeric: tabular-nums; }
+  td a, td button.row { color: inherit; font: inherit; font-weight: 600; text-decoration: none; background: none; border: 0; padding: 0; text-align: left; }
+  tr[data-row] { cursor: pointer; }
+  tr[data-row]:hover, tr[data-row]:focus-within { background: #f5f5f5; }
+  .chevron { width: 24px; color: #555; text-align: right; }
+  .badge { font-size: 13px; font-weight: 600; color: #b00020; }
+  .holds { list-style: none; margin: 0; padding: 0; }
+  .holds li { display: flex; align-items: center; gap: 8px; padding: 12px; border-bottom: 1px solid #e5e5e5; font-size: 15px; }
+  .holds span { flex: 1; }
+  .button { font: inherit; font-size: 15px; padding: 8px 14px; border: 1px solid #767676; border-radius: 6px; background: #fff; color: #1a1a1a; }
+  .button.primary { background: #1a1a1a; border-color: #1a1a1a; color: #fff; }
+  .setting { display: flex; justify-content: space-between; align-items: center; max-width: 360px; }
+  [role="switch"] { width: 44px; height: 24px; padding: 2px; border-radius: 999px; background: #767676; border: 0; }
+  [role="switch"]::after { content: ""; display: block; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+  [role="switch"][aria-checked="true"] { background: #1a1a1a; }
+  [role="switch"][aria-checked="true"]::after { margin-left: 20px; }
+  input { font: inherit; padding: 8px 10px; border: 1px solid #767676; border-radius: 6px; width: min(360px, 100%); box-sizing: border-box; }
+  .toast { position: fixed; right: 24px; bottom: 24px; display: flex; gap: 16px; padding: 12px 16px; border-radius: 6px; background: #1a1a1a; color: #fff; }
+  .toast button { font: inherit; color: #fff; background: none; border: 0; text-decoration: underline; }
+  :focus-visible { outline: 2px solid #1a1a1a; outline-offset: 2px; }
+  .toast button:focus-visible { outline-color: #fff; }
+  [hidden] { display: none !important; }
+  @media (max-width: 480px) {
+    th, td { padding: 12px 6px; }
+    .holds li { flex-wrap: wrap; padding: 12px 6px; }
+    .holds span { flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+<nav aria-label="Tool library">
+  <a href="#loans">Loans</a>
+  <a href="#history">History</a>
+  <a href="https://example.org/hours">Opening hours ↗</a>
+</nav>
+
+<main id="loans">
+  <header>
+    <h1>Loans</h1>
+    <button class="button primary" type="button" id="lend">Lend a tool</button>
+  </header>
+  <form id="lend-form" hidden>
+    <p><label for="lend-tool">Tool</label><br><input id="lend-tool" required></p>
+    <p><label for="lend-to">Borrower</label><br><input id="lend-to" required></p>
+    <p><label for="lend-due">Due</label><br><input id="lend-due" type="date" required></p>
+    <p><button class="button">Add the loan</button></p>
+  </form>
+  <table>
+    <thead><tr><th>Tool</th><th>Borrower</th><th>Due</th><th class="fee">Late fee</th><td></td></tr></thead>
+    <tbody id="rows">
+      <tr data-row><td><a href="#loan/tile-cutter">Tile cutter</a></td><td>Priya Nair</td><td>9 May <span class="badge">Overdue</span></td><td class="fee">$12.50</td><td class="chevron" aria-hidden="true">›</td></tr>
+      <tr data-row><td><a href="#loan/cordless-drill">Cordless drill</a></td><td>Tomás Rivera</td><td>21 May</td><td class="fee">–</td><td class="chevron" aria-hidden="true">›</td></tr>
+      <tr data-row><td><a href="#loan/extension-ladder">Extension ladder</a></td><td>June Okafor</td><td>22 May</td><td class="fee">–</td><td class="chevron" aria-hidden="true">›</td></tr>
+      <tr data-row><td><button class="row" type="button" aria-expanded="false" aria-controls="kit">Garden kit, 3 tools</button></td><td>Sam Whitlock</td><td>24 May</td><td class="fee">–</td><td class="chevron" aria-hidden="true">⌄</td></tr>
+      <tr id="kit" hidden><td colspan="5">Hedge trimmer, loppers and a rake. Bring all three back together. <button class="button" type="button" id="return-kit">Mark as returned</button></td></tr>
+    </tbody>
+  </table>
+
+  <section id="holds">
+  <h2>Ready to collect</h2>
+  <ul class="holds">
+    <li><span>Pressure washer for Owen Hughes</span><button class="button" type="button" data-hold="lend">Hand over</button><button class="button" type="button" data-hold="cancel">Cancel the hold</button></li>
+  </ul>
+  </section>
+
+  <h2>Damage</h2>
+  <p id="no-notes">No repair notes yet. Add one when a tool comes back damaged.</p>
+  <ul id="notes"></ul>
+  <button class="button" type="button" id="add-note">Add a repair note</button>
+  <form id="note-form" hidden>
+    <p><label for="note">What is damaged?</label><br><input id="note" required></p>
+    <p><button class="button">Save the note</button></p>
+  </form>
+
+  <h2>Settings</h2>
+  <div class="setting">
+    <span id="reminders">Email reminders</span>
+    <button type="button" role="switch" aria-checked="false" aria-labelledby="reminders"></button>
+  </div>
+</main>
+
+<main id="history" hidden>
+  <header><h1>History</h1></header>
+  <table>
+    <thead><tr><th>Tool</th><th>Borrower</th><th>Returned</th></tr></thead>
+    <tbody data-page="1">
+      <tr><td>Post hole digger</td><td>Ana Petrov</td><td>4 May</td></tr>
+      <tr><td>Wet vacuum</td><td>Luis Romero</td><td>2 May</td></tr>
+      <tr><td>Tile saw</td><td>Noor Haddad</td><td>2 May</td></tr>
+      <tr><td>Sash clamps</td><td>Peter Lang</td><td>1 May</td></tr>
+      <tr><td>Heat gun</td><td>Imani Brooks</td><td>30 April</td></tr>
+      <tr><td>Stud finder</td><td>Carla Mendes</td><td>30 April</td></tr>
+      <tr><td>Belt sander</td><td>Hugo Marsh</td><td>29 April</td></tr>
+      <tr><td>Pipe wrench</td><td>Yuki Tanaka</td><td>28 April</td></tr>
+    </tbody>
+    <tbody data-page="2" hidden>
+      <tr><td>Mitre saw</td><td>Grace Lindqvist</td><td>27 April</td></tr>
+      <tr><td>Paint sprayer</td><td>Ben Adeyemi</td><td>25 April</td></tr>
+      <tr><td>Lawn aerator</td><td>Dana Fox</td><td>23 April</td></tr>
+    </tbody>
+  </table>
+  <p data-page="1"><a href="#history/2">Older loans →</a></p>
+  <p data-page="2" hidden><a href="#history">← Newer loans</a></p>
+</main>
+
+<main id="loan" hidden>
+  <header><h1></h1><button class="button primary" type="button" id="return">Mark as returned</button></header>
+  <p id="loan-facts"></p>
+  <p><a href="https://example.org/drill_manual.pdf" id="manual">drill_manual.pdf</a></p>
+</main>
+
+<div class="toast" role="status" hidden><span>Loan returned</span><button type="button">Undo</button></div>
+
+<script>
+  const $ = (selector) => document.querySelector(selector);
+  const rowFor = (id) =>
+    [...document.querySelectorAll("#rows tr:not([hidden]) a")].find((a) => a.hash === `#loan/${id}`)?.closest("tr");
+  const template = rowFor("cordless-drill").cloneNode(true);
+  let current;
+  let added = 0;
+
+  function route() {
+    const [name, arg] = location.hash.slice(1).split("/");
+    current = name === "loan" ? rowFor(arg) : undefined;
+    const view = current ? "loan" : name === "history" ? "history" : "loans";
+    for (const id of ["loans", "history", "loan"]) $(`#${id}`).hidden = id !== view;
+    for (const a of document.querySelectorAll("nav a"))
+      a.toggleAttribute("aria-current", a.hash === `#${view === "loan" ? "loans" : view}`);
+    for (const el of document.querySelectorAll("[data-page]"))
+      el.hidden = el.dataset.page !== (arg === "2" ? "2" : "1");
+    if (!current) return;
+    const [tool, borrower, due] = [...current.cells].map((c) => c.textContent.trim());
+    $("#loan h1").textContent = tool;
+    $("#loan-facts").textContent = `${borrower} has it until ${due.replace(/\s+Overdue/, ", and it is overdue")}.`;
+    $("#manual").hidden = tool !== "Cordless drill";
+  }
+  addEventListener("hashchange", route);
+  route();
+
+  // A click anywhere on the row uses its one link or button. Selecting text doesn't.
+  $("#rows").addEventListener("click", (event) => {
+    if (event.target.closest("a, button") || String(getSelection())) return;
+    event.target.closest("tr[data-row]")?.querySelector("a, button").click();
+  });
+  $("button.row").addEventListener("click", ({ currentTarget: b }) => {
+    const opened = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", opened);
+    $("#kit").hidden = !opened;
+  });
+
+  let undo;
+  function showToast(text, onUndo) {
+    $(".toast span").textContent = text;
+    undo = onUndo;
+    $(".toast").hidden = false;
+  }
+  $(".toast button").addEventListener("click", () => {
+    undo();
+    route();
+    $(".toast").hidden = true;
+  });
+  function addLoan(tool, borrower, due) {
+    const row = template.cloneNode(true);
+    const link = row.querySelector("a");
+    link.textContent = tool;
+    added += 1;
+    link.href = `#loan/new-${added}`;
+    row.cells[1].textContent = borrower;
+    row.cells[2].textContent = due;
+    $("#rows").append(row);
+    return row;
+  }
+  function returnLoan(row) {
+    if (row.hidden) return;
+    const past = $("#history tbody").insertRow(0);
+    for (const text of [row.querySelector("a, button").textContent, row.cells[1].textContent, "13 May"])
+      past.insertCell().textContent = text;
+    row.hidden = true;
+    location.hash = "#loans";
+    showToast("Loan returned", () => {
+      row.hidden = false;
+      past.remove();
+    });
+  }
+  $("#return").addEventListener("click", () => returnLoan(current));
+  $("#return-kit").addEventListener("click", () => {
+    $("button.row").click();
+    returnLoan($("button.row").closest("tr"));
+  });
+  for (const button of document.querySelectorAll("[data-hold]"))
+    button.addEventListener("click", () => {
+      const lent = button.dataset.hold === "lend" && addLoan("Pressure washer", "Owen Hughes", "27 May");
+      $("#holds").hidden = true;
+      showToast(lent ? "Pressure washer lent" : "Hold cancelled", () => {
+        $("#holds").hidden = false;
+        if (lent) lent.remove();
+      });
+    });
+
+  $('[role="switch"]').addEventListener("click", ({ currentTarget: s }) =>
+    s.setAttribute("aria-checked", s.getAttribute("aria-checked") !== "true"),
+  );
+  $("#add-note").addEventListener("click", () => {
+    $("#note-form").hidden = false;
+    $("#note").focus();
+  });
+  $("#note-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const item = document.createElement("li");
+    item.textContent = $("#note").value;
+    $("#notes").append(item);
+    $("#no-notes").hidden = true;
+    event.target.reset();
+    event.target.hidden = true;
+  });
+  $("#lend").addEventListener("click", () => {
+    $("#lend-form").hidden = false;
+    $("#lend-tool").focus();
+  });
+  $("#lend-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const due = $("#lend-due").valueAsDate.toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+    addLoan($("#lend-tool").value, $("#lend-to").value, due);
+    event.target.reset();
+    event.target.hidden = true;
+  });
+</script>
+</body>
+</html>

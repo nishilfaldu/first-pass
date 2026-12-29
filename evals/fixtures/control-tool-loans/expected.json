@@ -1,0 +1,52 @@
+{
+  "fixture": "control-tool-loans",
+  "screen": "The clean twin of tool-loans, full of near misses, with no seeded failures",
+  "control": true,
+  "findings": [],
+  "keep": [
+    {
+      "string": "Overdue",
+      "why": "A badge on the one row that needs action."
+    },
+    {
+      "string": "Older loans →",
+      "why": "The arrow shows direction in a sequence."
+    },
+    {
+      "string": "Opening hours ↗",
+      "why": "The arrow marks a link that leaves the product."
+    },
+    {
+      "string": "drill_manual.pdf",
+      "why": "A file name, not a raw code value."
+    },
+    {
+      "string": "Loan returned",
+      "why": "The row is gone from the list, and the toast offers Undo."
+    },
+    {
+      "string": "Undo",
+      "why": "The way back from a return or a cancelled hold."
+    },
+    {
+      "string": "No repair notes yet. Add one when a tool comes back damaged.",
+      "why": "An empty section the person can fill."
+    },
+    {
+      "string": "Hand over",
+      "why": "One of two equal actions, so the row keeps separate controls."
+    },
+    {
+      "string": "Cancel the hold",
+      "why": "The other equal action."
+    },
+    {
+      "string": "Garden kit, 3 tools",
+      "why": "The row expands, so its control is a button."
+    },
+    {
+      "string": "27 April",
+      "why": "The same day-and-month format as \"9 May\", so the dates aren't mixed."
+    }
+  ]
+}
