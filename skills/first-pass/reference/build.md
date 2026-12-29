@@ -41,7 +41,7 @@ Skip this step for a small change inside an existing screen. Impeccable's own ru
 Each round:
 
 1. Run [check](check.md) in a fresh context on the screens that changed. Give that context only the brief, [taste.md](../taste.md), and the screens or running app. Never give it the build history.
-2. Fix the findings, highest impact first.
+2. Fix the findings, highest impact first. After a cut, remove the code only that element used, as [fix](fix.md#2-apply-it) describes.
 3. Check the restart triggers in [restart.md](restart.md). If one hits, restart instead of patching.
 
 Stop when the screen meets every "great" check from step 1, or after three rounds. Better than the last round isn't the bar.

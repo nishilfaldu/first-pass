@@ -14,6 +14,8 @@ Before you start, check the restart triggers in [restart.md](restart.md). Feedba
 
 - Change only what the feedback covers. Keep everything else as it is.
 - Subtract before you add. When a note says something is missing, first look for what is crowding it out.
+- When you cut an element, remove the code only it used: handlers, state, styles and strings. Keep tests for behaviour that stays, and leave anything another screen uses. List unused endpoints and stored data in the report instead of deleting them.
+- When a note describes a pattern, look for the same fault on sibling screens. Fix it where they share the component. Otherwise list the screens in the report and ask.
 - If a note asks for a rule the brief didn't need, such as a cap, a cutoff or a new setting, check that it is what the person meant before you build it.
 
 ## 3. Check it
@@ -39,4 +41,4 @@ Never put the person's project, client or data in taste.md. Write every example 
 
 ## 5. Report
 
-Give the person screenshots of the changed screens, the one-line list of what changed, the check's open findings, and the taste.md proposals waiting for approval.
+Give the person screenshots of the changed screens, the one-line list of what changed, any unused endpoints or sibling screens you left alone, the check's open findings, and the taste.md proposals waiting for approval.

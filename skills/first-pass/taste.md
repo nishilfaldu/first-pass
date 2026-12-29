@@ -10,7 +10,8 @@ Each pattern has a rule, why it matters, invented before and after examples, and
 
 These rules win over the defaults of the skills that `first-pass` calls.
 
-- **No on-screen labels for fictional data.** Impeccable's new-work guidance says to label demonstration data "synthetic". Don't. Fictional data gets no on-screen notice. Where a legal notice is really needed, use one quiet footer line. Keep the list of what to replace with real material in the handoff, not on the screen.
+- **No on-screen labels for fictional data.** Impeccable's new-work guidance says to label demonstration data "synthetic". Don't. Fictional data gets no on-screen notice. Where a legal notice is really needed, use one quiet footer line. Keep the list of what to replace with real material in the handoff, not on the screen. This covers seed content inside the product. It doesn't cover claims about the product, such as customer counts, ratings, testimonials, uptime or speed. A claim needs evidence from the brief or the product. Flag an existing claim that has none, and never write a new one.
+- **Some errors stay vague on purpose.** Impeccable's `clarify` and ui-copy-skill ask every error to say what failed. Don't let an error reveal whether an account exists, which credential was wrong, or what a fraud check saw. Still give the way out: "Email and password don't match. Try again or reset your password." Validation and outages stay specific, on a sign-in screen too: "Email needs an @" gives nothing away.
 - **Neutral chrome on working screens.** Impeccable's Operate mode allows a coloured shell, such as a coloured rail or a tinted ground. Here, chrome stays neutral (pattern 6). The project's own world comes from type, density, imagery, domain-native visuals and one signature move.
 - **Operate, not Persuade, for product screens.** Use Impeccable's Operate mode for any screen where someone does a task. Persuade is for landing and marketing pages only.
 - **Keep the eyebrow ban.** Impeccable bans kickers and eyebrow labels above headings. That matches this file. Keep it.
@@ -28,19 +29,31 @@ Cut these on sight:
 - Status commentary, such as "Watching for changes…" or "Click a photo to enlarge".
 - Explanations of what the UI already shows.
 - Decorative badges and score labels with no decision attached.
+- Badges for the normal state. If most rows say "On time", mark only the late one.
+- Number tiles, counts, timestamps and share bars nobody acts on.
+- Sections that can't apply to this person, such as "Deposits: not applicable".
+- Arrows on buttons and links that stay in the product, such as "Reserve a table →".
 - Features nobody asked for.
 - Controls with one sensible value. If best-first is always right, remove the sort dropdown.
+
+Keep these, because they change what someone does next:
+
+- A status people compare or filter by. Plain text is often enough.
+- An empty section the person can fill, or one that shows what a feature would give them. Include its action.
+- An arrow that shows direction or destination: "Next →" in a sequence, or ↗ on a link that leaves the product.
+- Text that carries a requirement, a consequence, a unit or a way to recover. Technical products need more of it.
 
 **Before → after:**
 
 - A recipe page shows "Tap any step to mark it done" above a checklist with visible checkboxes. → Remove the line. The checkboxes say it.
 - A volunteer-shift list has a sort menu with "Soonest first", "Latest first" and "Alphabetical". Everyone wants soonest first. → Remove the menu and sort by date.
 - A route log card shows "Top pick ✦ 94 match score". Nothing on the screen uses the score. → Remove the badge.
+- A parcel list shows a "Delivered" badge on 11 of its 12 rows. → Remove those, and mark only the parcel held at customs.
 
 **Check:**
 
 - For each element, write one line: what would the person do differently without it? No answer means cut.
-- `taste-scan` flags status narration ("Watching…", "Click the…") and instruction lines that start with a verb aimed at the UI.
+- `taste-scan` flags status narration ("Watching…", "Click the…"), instruction lines that start with a verb aimed at the UI, the same badge on most rows, and arrows at the end of button and link labels.
 - Count the controls on the screen. For each, ask whether it has more than one value someone would really choose.
 
 ## 2. Say it once
@@ -56,12 +69,14 @@ Cut these on sight:
 - A hint "Name must be 1–40 characters" under a field that already shows a clear error when the name is too long. → Drop the hint.
 - A form title repeated at the top of every question card. → Show it once in the header.
 - "Published version 1" on a page that is obviously published and has only one version. → Drop it, or show "Published" if the state can really vary.
+- A "Reminders turned on" toast right after someone flips the **Reminders** switch. → No toast. The switch says it. Keep a toast for a failure, an **Undo**, or a result that isn't on the screen, such as an export sent by email.
 
 **Check:**
 
 - Read each heading with the text right under it. If the second adds no new fact, cut it.
 - `taste-scan` flags a heading and the text after it when they share most of their words, strings repeated three or more times, and character-count hints.
 - ui-copy-skill's placeholder detector catches headings that only name their slot.
+- Flip a switch and save a form. Does a message repeat a change the person can already see? `taste-scan` can't see this.
 
 ## 3. Never narrate internals
 
@@ -76,6 +91,7 @@ Never show these:
 - Storage details, such as "Saved in this browser".
 - Data provenance, such as "Synthetic demo submissions only".
 - IDs and reference codes the person can't use for anything.
+- Raw values from the code, such as `PENDING_REVIEW` or `in_progress`. Keep one only where the person works with it, such as a variable name in developer settings, and set it in code font.
 - Debug dumps, such as "Partial match ($400–$650, 54–56 cm, ≤10 mi)".
 
 Counts must not imply the wrong thing. "42 of 318 matches" above a list of 42 rows suggests 276 rows are hidden. If 318 is the size of the catalogue, say "42 bikes match" or nothing.
@@ -88,7 +104,7 @@ Counts must not imply the wrong thing. "42 of 318 matches" above a list of 42 ro
 
 **Check:**
 
-- `taste-scan` flags timings, internal vocabulary, provenance notices, ID-shaped strings, parenthesised dumps and "X of Y" counts.
+- `taste-scan` flags timings, internal vocabulary, provenance notices, ID-shaped strings, raw code values, parenthesised dumps and "X of Y" counts.
 - For each count, check what the number counts and whether the screen shows that many things.
 
 ## 4. Plain, human copy
@@ -103,18 +119,19 @@ Counts must not imply the wrong thing. "42 of 318 matches" above a list of 42 ro
 - A nav item "Journey studio" for a clinic's appointment steps → "Appointment steps".
 - "Bullseye!" as the result label of a perfect score → "Perfect score".
 - A demo caption "Engine now resolves 98% of edge cases" → "I wanted the volunteer to see their next shift without scrolling".
+- A sparkle icon on "Summarise visit notes". → The label alone, or an icon for the action. If people need to know a machine wrote something, say so in words.
 
 Captions and walkthrough text say what the person was thinking. They are not product claims or progress logs.
 
 **Check:**
 
 - Run ui-copy-skill's review-only pass: the ban list, the specificity test and the placeholder detector.
-- `taste-scan` flags common slogan words ("curated", "seamless", "effortless", "elevate", "unlock") and decorative glyphs such as ✦ and ✨.
+- `taste-scan` flags common slogan words ("curated", "seamless", "effortless", "elevate", "unlock"), decorative glyphs such as ✦ and ✨, and sparkle icons from icon libraries.
 - Read each label aloud. Would a person who does this job say it?
 
 ## 5. One name per concept, everywhere
 
-**Rule:** Pick one noun and one verb for each concept and use them in every string.
+**Rule:** Pick one noun and one verb for each concept and use them in every string. Write each kind of date, time, amount and unit one way.
 
 **Why:** Two names suggest two things. People wonder whether "intakes" and "forms" are different, and whether "initial" and "version 1" mean the same.
 
@@ -123,11 +140,14 @@ Captions and walkthrough text say what the person was thinking. They are not pro
 - A sidebar says "Surveys", the page title says "Forms", and the empty state says "No questionnaires yet". → "Forms" in all three.
 - "3 total" in one card and "4 forms" in the next, both counting the same thing. → Use the same phrasing and make the numbers agree.
 - A history list mixes "Initial" and "Version 2". → "Version 1" and "Version 2".
+- A rota shows "12 Mar", "2026-03-12" and "3/12/26" in one column. → "12 Mar" in every row.
+
+Two formats are fine when you can state the rule, such as "2 hours ago" today and "12 Mar" after that, or a short date in a list and the full date on its page. Compare the pattern, not the length: "4 May" and "30 June" are one format.
 
 **Check:**
 
 - Make a list of the nouns on the screen and group the synonyms. Any group with two members is a finding.
-- `taste-scan` flags common synonym groups that appear in the same file, such as form, survey and questionnaire.
+- `taste-scan` flags common synonym groups that appear in the same file, such as form, survey and questionnaire, and dates in more than one format.
 - Check that the same count is phrased the same way everywhere.
 
 ## 6. Neutral palette, colour only carries meaning
@@ -184,22 +204,29 @@ The bar is the best product in the category, adapted to this product, never copi
 - Balance the whitespace. Too much empty space and dead corners are both faults.
 - Align to a grid.
 - Put controls on the thing they control: video controls on the video, row actions on the row.
+- A row with one main action responds anywhere on the row. It shows a cue before hover, such as a chevron, a tint on hover, and visible keyboard focus. Use a real link when it navigates, and a button when it expands or opens a dialog. People can still select its text, and other controls in the row work on their own. Rows with several equal actions keep separate controls, and rows that do nothing get no cue.
 - Keep a few buttons per row, not a toolbar of equals.
-- Choose dialog or page on purpose. Short decisions go in dialogs. Work that needs room goes on a page.
-- Use skeletons that match the real layout instead of spinners. Static chrome renders at once.
-- State survives a reload. The active tab lives in the URL.
+- Choose dialog or page on purpose. Short decisions go in dialogs. Work that needs room goes on a page. Never open a dialog on top of a dialog. Swap its content, add a step, or use a page. Menus, date pickers and system prompts don't count.
+- Use skeletons that match the real layout instead of spinners. Static chrome renders at once. Show one skeleton until the data arrives. Never flash an empty state before you know it is empty.
+- State survives a reload. The active tab and shareable filters live in the URL. Private filters persist somewhere that isn't shared.
+- Selecting something never moves its neighbours. If a selected tab turns bold, reserve the bold width.
+- Amounts people compare down a table column are right-aligned with tabular figures, under a right-aligned header. Phone numbers, codes and years aren't amounts, so they stay left.
+- Sibling screens share one content width, header and row style. A screen with a different job, such as an editor, can have its own.
 - No off-colour background shows when the page is pulled past its edge.
 
 **Before → after:**
 
 - A video page with play and speed controls in a toolbar above the video. → Controls on the video.
 - A settings page that resets to its first tab on reload. → The tab is in the URL.
+- A prescriptions table where only a small "View" link at the end of each row opens the prescription. → The whole row opens it, with a chevron at the end.
 
 **Check:**
 
 - Screenshot at desktop and phone sizes. Walk the empty, loading, error, long-content and success states.
 - Reload on a non-default tab or filter. Is it still there?
 - Overscroll at the top and bottom on a phone-sized view.
+- Switch between two sibling tabs at the same size. Does the content column, the header or the tab row move?
+- Click a row away from its text, then select its text. `taste-scan` flags the same "View" or "Open" link on three or more rows.
 
 ## What good looks like
 
