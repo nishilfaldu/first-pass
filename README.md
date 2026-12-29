@@ -22,7 +22,7 @@ On top of those, [`taste.md`](skills/first-pass/taste.md) lists eight failures t
 7. Built for the field, at reference-level richness.
 8. Layout hygiene.
 
-[`taste-scan.mjs`](skills/first-pass/scripts/taste-scan.mjs) finds the text-level cases without a model: timings, method names, "synthetic data" notices, ID codes, repeated headings, eyebrow labels, synonyms, and tinted pills. Check mode runs it through [`scan.sh`](skills/first-pass/scripts/scan.sh), together with Impeccable's detector and a desktop and a phone screenshot, so these steps run the same way every time.
+[`taste-scan.mjs`](skills/first-pass/scripts/taste-scan.mjs) finds the text-level cases without a model: timings, method names, "synthetic data" notices, ID codes, raw code values, repeated headings, eyebrow labels, synonyms, mixed date formats, tinted pills, sparkle icons, and the same badge or **View** link on every row. Check mode runs it through [`scan.sh`](skills/first-pass/scripts/scan.sh), together with Impeccable's detector and a desktop and a phone screenshot, so these steps run the same way every time.
 
 ## Modes
 
@@ -93,6 +93,7 @@ These are the sources behind the design, with their limits.
 | Impeccable | Vendor claims, plus third-party tests on single briefs. The detector is deterministic. | The visual floor, critique, clarify, and variants. |
 | ui-copy-skill | Hand-run evals passed 6 of 6. It loaded on its own in only 2 or 3 of 10 cases where it should have. | `first-pass` always calls it explicitly. |
 | [UICrit](https://arxiv.org/abs/2407.08850) (Duan and others, 2024) | Few-shot examples plus visual prompting made model UI critiques 55% better. Human designers still beat every model. | `check` loads [examples of good critiques](skills/first-pass/reference/critique-examples.md). |
+| Public correction lists: Grant's [deslop-ui](https://github.com/gwevans/skills) and Gokhan's 40 rules, [compiled here](https://github.com/andreasviner/unslop-your-ui-skill) | What two designers say they correct most often in generated UI. Opinion, not a test. | Compared with this repo and its two dependencies. Only the gaps went into `taste.md`, each with a limit. |
 | Design fixation (Jansson and Smith, 1991) | Designers shown an example copy its features, including its flaws. | References become principles, never layouts. |
 | Parallel prototyping (Dow and others, 2010) | Designs developed in parallel beat one design refined, and vary more. | `build` makes 2–3 directions before it converges. |
 | Anthropic's Claude Code guidance | Screenshot, compare, and iterate. Two or three rounds is normal. | The self-check loop. |
