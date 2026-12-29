@@ -46,6 +46,14 @@ Each good finding names the place, says what is wrong in the person's terms, nam
 
 > The weekly calendar squeezes seven columns into 390 px. Workout names cut off after three letters. Pattern 8. Fix: on phones, show one day per row with the full name.
 
+**A parcel tracker, delivery list.**
+
+> Eleven of twelve rows carry a "Delivered" badge, so the one parcel held at customs doesn't stand out. Pattern 1. Fix: remove the "Delivered" badges and mark only the held parcel.
+
+**A plant nursery's watering planner, settings.**
+
+> Flipping the **Frost alerts** switch also shows a "Frost alerts turned on" toast. The switch already says it. Pattern 2. Fix: remove the toast. Keep one for a save that fails.
+
 ## Weak findings, and how to fix them
 
 | Weak | Why it is weak | Better |
